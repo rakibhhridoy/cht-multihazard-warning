@@ -447,6 +447,8 @@ Z18 Inventory Death_ field, 13 Jun 2017: Rangamati 14 deaths at 3 of 160 sites; 
 Z19 Rohingya: >670,000 arrived after 25 Aug 2017 (JRP 2018; other versions 671,000 / 688,000);
     ~212,000 before (ISCG sitreps 2017). From search snippets only; the PDFs were blocked to
     download. VERIFY against the JRP 2018 PDF before submission ...................................... SNIPPET
+    2026-12-03 VERIFIED: JRP 2018 (launched 16 Mar 2018) and UNHCR appeal release give ~671,000 arrivals since
+    25 Aug 2017, as of 15 Feb 2018 (IOM NPM Round 8), plus >200,000 earlier arrivals. 'More than 670,000' holds .. SOLID (UN)
 A1 REVISED 2026-10-03: 343 mm is the BMD station in RANGAMATI town ("The Dhaka Met office said Tuesday
     morning it had recorded 343mm of rainfall in Rangamati over the course of 24 hours", Al Jazeera
     14 Jun 2017; Islam 2021 gives 343 mm without a station). 332 mm = FFWC Bandarban. Y8 ("no
@@ -582,3 +584,50 @@ MERGE 2026-10-08: block M merged into the paper. Main text: Results 2.5 "What ph
     code availability); submission/ package not rebuilt while the paper is on hold.
 - [RELEASE 2026-10-08] modelling/ scripts and derived results published on GitHub as v1.4.0 (Zenodo draft 23033431,
   version 1.4.0, awaiting Publish); figures/make_model_figures.py rebuilds Fig. 6 and Supp. Fig. 1 byte-identical.
+
+## R1. First revision (npj Natural Hazards major revision, 2026-12-03/05) — revision/reanalysis/, outputs in revision/reanalysis/out/
+R1A1 June 2017 lead times under 22 gauge-respecting readings of the rainfall (11 per product: uniform scaling,
+     gauge-window-only scaling to 06:00 or 09:00, and even/front/back/own-shape redistribution inside the window),
+     at the Rangamati failures (343 mm anchor) and the Bandarban failures (332 mm anchor): empirical 24-h
+     threshold leads by 10.5-24.5 h at both; uncorrected products 11.5-20.5 h; installed 24-h threshold -0.5 to
+     +18.5 h, so its lead is not determinable. Quantile mapping applied in addition (ERA5-Land only) changes
+     neither range (a2_leadtime_sensitivity.json) ......................................................... INFER
+R1A2 Alarm episodes (days separated by at most one dry day merged), May-Oct 1979-2025, district centroids:
+     empirical 57.4 mm 4.9-12.7 a season (QM 4.9-8.0, flat 2.79 11.0-12.7), mean length 2.3-3.7 days; installed
+     200 mm 0.5-3.2; community 96/24 h or 185/48 h 2.5-8.6 with detection 0.49-0.57. Detection with Wilson 90 %
+     intervals: empirical 0.57 (0.43-0.69) / 0.73 (0.60-0.83), installed 0.22 (0.13-0.34) / 0.38 (0.26-0.51).
+     Precision floor (2001-2017 episodes followed by an inventory landslide) 0.017-0.078 (a1_alarm_episodes.json) .. INFER
+R1A3 GHCN gauges, raw daily totals: >=57.4 mm in 8.1 (Chattogram, 12 seasons) and 9.4 (Cox's Bazar, 5 seasons)
+     episodes a season; >=200 mm in 0.9 and 1.8 (a1_alarm_episodes.json, ghcn_gauges) ........................ INFER
+R1A4 Inventory without the 17 reassigned records (14 '13/06/207', 3 '15/06/217'): 13 Jun 2017 cluster 257 -> 243
+     (Rangamati 160 -> 146), 3.52 -> 3.33 times the next date (20 Jul 2017, 73), still larger than the next 30
+     dates combined (227 / 224); Rangamati centroid moves 0.48 km, crossings unchanged to the hour; skill events
+     31 either way (a3_inventory_sensitivity.json) ......................................................... INFER
+R1A5 TRIGRS re-ensemble, 400 sets x 2 products x 2 years x 4 corrections = 5,600 runs; 675 runs stable before both
+     storms (674 in M6, where the pre-storm share was rounded). Peak unstable hill share 2026 vs 2017, runs higher /
+     lower (>0.5 pp): anchor 89/78 (p 0.44), window 90/82 (0.59), common factor 88/80 (0.59), QM 48/51 of 353
+     (0.84). Timing-fit runs: 51/11, 54/16, 50/8, 31/10 (p <= 0.002); anchor median 10.4 -> 15.4 %, ratio 1.26
+     (90 % CI 1.00-2.36). The submitted end-of-output metric (15.4 vs 8.8 %) was biased against 2026. 481 runs reach
+     FS<1 in a failure cell before 12:00 13 Jun (M6's 442 counts only cells still below one at 12:00); median
+     first failure 18.5-25 h before 02:30 across corrections. 2026 anchor factors 2.697 (ERA5-Land), 2.186 (IMERG
+     Late) (a4_trigrs_summary.json; modelling/inputs/rangamati2026/forcing.json) ............................ INFER
+R1A6 Trend power and independent records (a5_climate_r1.json): Mann-Kendall power at the observed +7.0 / +6.9 %
+     per decade (47 seasons) 45 % / 33 %; 80 % power needs >= 14 / 16 % per decade. IMERG Final daily max
+     2001-2025 +6.9 / +10.3 (p 0.41 / 0.12); ERA5-Land daily max 2001-2025 -3.5 / -5.4; CHIRPS v3 pentad max
+     1981-2025 +5.2 / +6.8 (p 0.11 / 0.047); ERA5-Land pentad max +8.2 / +9.2 (p 0.041 / 0.006). None of the 12
+     tests survives Bonferroni (0.006 vs 0.0042); products' annual maxima correlate 0.11-0.31 (Spearman) ........ INFER
+R1A7 Warming +3 degC at 7 %/degC (a6_warming_range.json): installed 24-h threshold +69 / +58 % alarm days and
+     +52 / +48 % episodes (QM / flat); empirical +31 / +30 % days, +23 / +15 % episodes; installed detection
+     0.22-0.38 -> 0.30-0.49. Uncorrected reanalysis reaches 200 mm on 0.1 days a season and cannot carry the test .. INFER
+R1D1 Rangamati 2026 deaths: 1 (BDRCS Situation Report 3, district table, 12 Jul) to 3 (MoDMR relief table as of
+     15 Jul, reproduced in BDRCS Situation Report 4, 16 Jul 2026); cause not stated. National 56 in the same
+     MoDMR table (BDRCS headline 57) ..................................................................... SOLID
+R1D2 Rangamati 4,265 sheltered and 3,987 affected are sourced to NAWG and a government statement of 9 Jul 2026,
+     after the 287 mm in the 24 h to 06:00 8 Jul, so the record cannot show evacuation before the heaviest rain .. SOLID
+R1D3 Rangamati 2026 affected rose from 3,987 (9 Jul) to 36,000 (NAWG, 11-13 Jul) .......................... SOLID
+R1X  WITHDRAWN in revision 1: the "robust" order of the 2017 threshold crossings (an artefact of uniform scaling;
+     only the gap is reported); "no detectable trend / storms are not becoming more intense" (test underpowered,
+     R1A6); the TRIGRS "2026 no gentler" result on the end-of-output metric (replaced by R1A5: no indication that
+     2026 was the milder loading); "57-62 % more often" in the abstract (now a range in days and episodes, R1A7);
+     Rangamati 2026 deaths "one" (now one to three, R1D1) ................................................. RETRACTED
+

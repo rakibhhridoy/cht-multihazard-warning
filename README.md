@@ -28,12 +28,14 @@ Manuscript in preparation.
 | `data/scripts/warming.py` | Sensitivity of the thresholds' alarm days and detection to 1-3 degrees of warming at the Clausius-Clapeyron rate |
 | `data/scripts/guards.py` | Checks against likely reviewer objections: 2017 vs 2026 forcing at Rangamati, the gauge reading interval needed for the 2017 lead time, gauge-only alarm days, and threshold skill in Cox's Bazar alone |
 | `data/scripts/camp_slopes.py` | Slope and relief of the 33 Rohingya camps from the Copernicus 30 m elevation model, by fatal and listed status |
-| `figures/make_figures.py` | Builds manuscript Figures 1-7 and Supplementary Figure 1 from the derived data in `data/` and the model results in `modelling/results/` |
+| `figures/make_figures.py` | Builds manuscript Figures 1-6, Supplementary Figures 1-2 (the 3-D overview) and, with `fig_methods.tex`, the workflow figure (Fig. 7) from the derived data in `data/` and the model results in `modelling/results/` |
 | `modelling/scripts/` | The physical and causal models: a TRIGRS slope-stability ensemble for Rangamati, June 2017, and its replay under the July 2026 storm; ICESat-2 checks of elevation-model slopes; PCMCI+ causal lags on ERA5-Land; a LISFLOOD-FP flood model of the Sangu above Bandarban with sensitivity runs; and the GloFAS v5.0 comparison. See `modelling/README.md` |
 | `modelling/results/` | Derived model outputs: ensemble and replay tables, ICESat-2 slopes, causal lags, GloFAS discharge, and per-run parameters, summaries and town depth for every flood run |
 | `modelling/build/` | Source, version and build notes for TRIGRS and LISFLOOD-FP, which are not redistributed |
 | `data/results/` | Derived outputs: the June 2017 hourly series at Rangamati, the threshold crossing times, the inventory date audit table, and the 1950-2025 rainfall climatology |
 | `data/figdata/` | Cached point rainfall series for the three events: ERA5-Land extractions at Bandarban, and the gauge-comparison series |
+| `revision/` | Analyses added in the first revision: rainfall readings, alarm episodes, inventory sensitivity, slope-model corrections, independent rainfall records and test power, warming range. See `revision/README.md` |
+| `review/claims-register.csv` | Machine-readable form of the claims register, built by `review/register_to_csv.py` |
 | `review/claims-register.md` | Every load-bearing quantitative claim in the study, its status, and its source |
 
 ## The claims register

@@ -33,13 +33,17 @@ from matplotlib.patches import Rectangle
 # The same file runs from the public repository (figures/) and from the manuscript tree
 # (manuscript/figures/), so the project root is the nearest ancestor holding data/.
 ROOT = next(p for p in Path(__file__).resolve().parents if (p / "data" / "scripts").is_dir())
+# outputs of the first-revision analyses: revision/reanalysis/out in the public repository,
+# npjRevision_R1/reanalysis/out in the working tree
+REAN = next((d for d in (ROOT / "revision" / "reanalysis" / "out", ROOT / "npjRevision_R1" / "reanalysis" / "out") if d.is_dir()),
+            ROOT / "revision" / "reanalysis" / "out")
 CACHE = ROOT / "data" / "figdata"; CACHE.mkdir(parents=True, exist_ok=True)
 OUT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "data" / "scripts"))
 
 # ---- validated palette (dataviz reference, light; all checks pass) ------------------------
 RAIN, SLIDE, FLOOD, WARN = "#2a78d6", "#eb6834", "#1baf7a", "#eda100"
-INK, INK2, MUTED, GRID, BAND = "#0b0b0b", "#52514e", "#8a8984", "#e6e5e1", "#f0efec"
+INK, INK2, MUTED, GRID, BAND = "#0b0b0b", "#0b0b0b", "#8a8984", "#e6e5e1", "#f0efec"   # INK2 set to black (R1 author request: no grey text)
 SLIDE_T, WARN_T, SEA = "#fbe1d6", "#fcefcc", "#e4ecf2"
 
 # ---- typography: Nature style, sans-serif, 5-7 pt, TrueType embedded ---------------------
@@ -250,7 +254,7 @@ def fig1():
     show = {"Chittagong": "Chattogram"}
     for k, (lo, la) in lab.items():
         m.text(lo, la, show.get(k, k), fontsize=6, color=INK2, ha="center", style="italic", zorder=6, path_effects=HALO)
-    m.text(91.80, 21.25, "Bay of\nBengal", fontsize=6.0, color="#6d8597", ha="center", style="italic", zorder=6)
+    m.text(91.80, 21.25, "Bay of\nBengal", fontsize=6.0, color=INK, ha="center", style="italic", zorder=6)
     m.annotate("Rohingya\ncamps", xy=(92.15, 21.12), xytext=(91.80, 20.92), fontsize=6.0, color=INK, ha="center",
                zorder=6, path_effects=HALO, arrowprops=dict(arrowstyle="-", lw=0.5, color=INK, shrinkB=2))
     scalebar(m, 91.74, 20.80); north(m, 92.62, 22.98)
@@ -264,11 +268,11 @@ def fig1():
     # inset: where the region sits in Bangladesh
     ins = m.inset_axes([0.70, 0.015, 0.29, 0.20])
     adm.simplify(0.02).plot(ax=ins, color="#d9d7d0", lw=0)
-    reg.simplify(0.02).plot(ax=ins, color=INK2, lw=0)
+    reg.simplify(0.02).plot(ax=ins, color=INK, lw=0)
     ins.set_xlim(88.0, 92.75); ins.set_ylim(20.6, 26.7); ins.set_aspect(1.08)
     ins.set_xticks([]); ins.set_yticks([]); ins.set_facecolor("white")
     for s in ins.spines.values():
-        s.set_visible(True); s.set_color(MUTED); s.set_linewidth(0.4)
+        s.set_visible(True); s.set_color(INK); s.set_linewidth(0.5)
 
     # ---- (b) hourly intensity, gauge-corrected ----
     hits = {57.4: [], 200.0: []}; plabs = []
@@ -297,7 +301,7 @@ def fig1():
 
     # ---- (c) rolling 24-h total, thresholds and how much warning each would have given ----
     for val, lab_ in [(57.4, "empirical threshold 57.4 mm"), (200, "installed threshold 200 mm")]:
-        b.axhline(val, color=INK2, lw=0.6, ls=(0, (1, 1.6)), zorder=1)
+        b.axhline(val, color=INK, lw=0.6, ls=(0, (1, 1.6)), zorder=1)
         b.text(t0 + pd.Timedelta(hours=1), val + 6, lab_, fontsize=6.2, color=INK2, va="bottom")
         h0, h1 = min(hits[val]), max(hits[val])
         l0, l1 = [(win[0] - h).total_seconds() / 3600 for h in (h1, h0)]
@@ -313,8 +317,8 @@ def fig1():
     b.xaxis.set_major_locator(mdates.HourLocator(byhour=[0, 12]))
     b.xaxis.set_major_formatter(mdates.DateFormatter("%d Jun\n%H:%M"))
     b.set_xlabel("Bangladesh Standard Time (UTC+6)")
-    b.legend(handles=plabs + [Line2D([], [], color=INK2, lw=1.6, label="gauge-corrected"),
-                      Line2D([], [], color=INK2, lw=0.7, ls=(0, (2.5, 1.8)), label="uncorrected")],
+    b.legend(handles=plabs + [Line2D([], [], color=INK, lw=1.6, label="gauge-corrected"),
+                      Line2D([], [], color=INK, lw=0.7, ls=(0, (2.5, 1.8)), label="uncorrected")],
              loc="upper left", frameon=False, handlelength=1.8)
     letter(b, "c", x=-0.075)
     save(fig, "fig1_june2017_hourly")
@@ -335,14 +339,14 @@ def fig2():
     era = np.array([r["era5land_mm"] for r in g["pairs"]]); gau = np.array([r["gauge_mm"] for r in g["pairs"]])
     xs = np.linspace(0, 130, 50)
     a.fill_between(xs, xs, 2.95 * xs, color=BAND, lw=0, zorder=0)
-    a.plot(xs, xs, color=MUTED, lw=0.6, ls=(0, (1, 1.5)))
+    a.plot(xs, xs, color=INK, lw=0.6, ls=(0, (1, 1.5)))
     a.plot(xs, 2.95 * xs, color=INK, lw=0.9)
     xq = tq.era5land_mm.clip(upper=130)
     a.plot(xq, np.interp(xq, tq.era5land_mm, tq.gauge_mm), color=RAIN, lw=1.1, ls=(0, (4, 1.6)))
     a.scatter(era, gau, s=20, color=SLIDE, edgecolor="white", lw=0.6, zorder=3)
     a.text(36, 2.95 * 36 + 4, "×2.95\n2017 anchor", fontsize=6.2, color=INK, ha="right", va="bottom")
     a.text(127, 236, "quantile\nmapping", fontsize=6.2, color=RAIN, ha="right", va="top")
-    a.text(127, 132, "1:1", fontsize=6.2, color=MUTED, ha="right", va="bottom")
+    a.text(127, 132, "1:1", fontsize=6.2, color=INK, ha="right", va="bottom")
     a.text(4, 372, f"10 BMD gauge totals, 6–9 July 2026\nmedian ratio {g['median_ratio']:.2f}",
            fontsize=6.3, color=INK, va="top")
     a.set_xlim(0, 130); a.set_ylim(0, 380)
@@ -350,30 +354,37 @@ def fig2():
     grid(a, "both")
     heading(a, "Reanalysis sees a third of the gauge rain")
     letter(a, "a", x=-0.13)
-    # ---- (b) detection against alarm days ----
-    note = {("flat", "installed_24h_200"): (8, -2, "left"), ("qm", "installed_24h_200"): (-8, 2, "right"),
-            ("flat", "empirical_24h_57.4"): (-8, 4, "right"), ("qm", "empirical_24h_57.4"): (8, -6, "left")}
+    # ---- (b) detection against alarm EPISODES (R1 revision: reanalysis/a1_alarm_episodes.py) ----
+    a1 = json.loads((REAN / "a1_alarm_episodes.json").read_text())
+    pts = {("flat", "installed_24h_200"): (9, -13, "left"), ("qm", "installed_24h_200"): (-8, 4, "right"),
+           ("flat", "empirical_24h_57.4"): (-8, 6, "right"), ("qm", "empirical_24h_57.4"): (-12, 12, "right"),
+           ("flat", "community_96_24h_or_185_48h"): (7, -12, "left"), ("qm", "community_96_24h_or_185_48h"): (-9, 11, "right")}
     for mode, col, lab in [("qm", RAIN, "quantile-mapped"), ("flat", INK, f"flat factor {g['median_ratio']:.2f}")]:
-        sw = sk["sweep_24h"][mode]
-        x = [r["alarm_days_mean"] for r in sw]; y = [r["pod"] for r in sw]
+        sw = a1["modes"][mode]["sweep_24h"]
+        x = np.array([r["episodes_gap1"] for r in sw]); y = np.array([r["pod"] for r in sw])
+        lo = np.array([r["pod_band90"][0] for r in sw]); hi_ = np.array([r["pod_band90"][1] for r in sw])
+        b.fill_between(x, lo, hi_, color=col, alpha=0.10, lw=0, zorder=1)
         b.plot(x, y, color=col, lw=1.0, marker="o", ms=2.2, label=lab, zorder=2)
-        for tn, thr, mk in [("empirical_24h_57.4", 57.4, "s"), ("installed_24h_200", 200, "D")]:
-            ad = np.mean(list(sk["alarm_days_per_season_1979_2025"][mode][tn].values()))
-            pod = sk["detection"][mode][tn]["pod_all"]
-            b.scatter([ad], [pod], s=34, marker=mk, facecolor="white", edgecolor=col, lw=1.2, zorder=4)
-            dx, dy, ha = note[(mode, tn)]
-            b.annotate(f"{ad:.1f} d, {100 * pod:.0f}%", (ad, pod), xytext=(dx, dy), textcoords="offset points",
-                       fontsize=6.2, color=INK, ha=ha, va="center", path_effects=HALO)
-    b.set_xscale("log"); b.set_xlim(0.15, 90); b.set_ylim(0, 1)
-    b.set_xticks([0.2, 0.5, 1, 2, 5, 10, 20, 50]); b.set_xticklabels(["0.2", "0.5", "1", "2", "5", "10", "20", "50"])
+        for tn, mk in [("empirical_24h_57.4", "s"), ("installed_24h_200", "D"), ("community_96_24h_or_185_48h", "^")]:
+            row = a1["modes"][mode][tn]
+            ep = np.mean(list(row["episodes_per_season_gap1"].values())); pod = row["pod"]
+            b.errorbar([ep], [pod], yerr=[[pod - row["wilson90"][0]], [row["wilson90"][1] - pod]], fmt="none",
+                       ecolor=col, elinewidth=0.6, capsize=1.5, zorder=3)
+            b.scatter([ep], [pod], s=34, marker=mk, facecolor="white", edgecolor=col, lw=1.2, zorder=4)
+            dx, dy, ha = pts[(mode, tn)]
+            b.annotate(f"{ep:.1f}, {100 * pod:.0f}%", (ep, pod), xytext=(dx, dy), textcoords="offset points",
+                       fontsize=6.0, color=INK, ha=ha, va="center", path_effects=HALO)
+    b.set_xscale("log"); b.set_xlim(0.08, 25); b.set_ylim(0, 1)
+    b.set_xticks([0.1, 0.2, 0.5, 1, 2, 5, 10, 20]); b.set_xticklabels(["0.1", "0.2", "0.5", "1", "2", "5", "10", "20"])
     b.set_yticks([0, 0.25, 0.5, 0.75, 1]); b.set_yticklabels(["0", "25", "50", "75", "100"])
-    b.scatter([], [], marker="s", facecolor="white", edgecolor=INK2, label="empirical 57.4 mm")
-    b.scatter([], [], marker="D", facecolor="white", edgecolor=INK2, label="installed 200 mm")
-    b.legend(frameon=False, loc="upper left", handletextpad=0.4)
-    b.set_xlabel("Days per May–October season the threshold fires (1979–2025 mean)")
-    b.set_ylabel(f"Landslide district-days detected (%, n = {sk['detection']['qm']['empirical_24h_57.4']['n']})")
+    b.scatter([], [], marker="s", facecolor="white", edgecolor=INK, label="empirical 57.4 mm")
+    b.scatter([], [], marker="D", facecolor="white", edgecolor=INK, label="installed 200 mm")
+    b.scatter([], [], marker="^", facecolor="white", edgecolor=INK, label="community 96 / 185 mm")
+    b.legend(frameon=False, loc="upper left", handletextpad=0.4, fontsize=6.2)
+    b.set_xlabel("Separate alarm episodes per May–October season (1979–2025 mean)")
+    b.set_ylabel(f"Landslide district-days detected (%, n = {a1['n_events']})")
     grid(b, "both")
-    heading(b, "Detection rises only with many more alarm days")
+    heading(b, "Detection rises only with more alarm episodes")
     letter(b, "b", x=-0.09)
     save(fig, "fig2_skill")
 
@@ -398,7 +409,7 @@ EVENTS = [
          flood=[("2026-07-08 09:00", "Sangu +96 cm")],                                     # A6
          slide=[("2026-07-06 02:00", "8 killed,\ncamps"),                                 # I8
                 ("2026-07-08 14:00", "5+ killed,\nCamp 5"),                               # L6
-                ("2026-07-12 12:00", "Rangamati:\n126 incidents,\n1 death")],            # I7
+                ("2026-07-12 12:00", "Rangamati:\n126 incidents,\n1–3 deaths")],            # I7
          warn=[("2026-07-05 09:00", "forecast;\nresponse activated"),                     # I4
                ("2026-07-07 13:00", "Bulletin\n05/2026"),                                 # I2
                ("2026-07-12 12:00", "38,422\nsheltered")]),                               # I5
@@ -429,7 +440,9 @@ def _place_lane(fig, a, items, col, t0, t1):
         placed.append((lvl, x0, x1))
         ty = LANE_LEVELS[lvl]
         a.plot([x, x], [DOT_Y - 0.08, ty + 0.04], color=col, lw=0.6, alpha=0.7, zorder=1)
-        a.plot([x], [DOT_Y], marker="o", ms=6, color=col, mec="white", mew=1.0, zorder=3)
+        day_only = x.hour == 12 and x.minute == 0          # known only to the day, placed at midday (R1-4.3)
+        a.plot([x], [DOT_Y], marker="o", ms=6, color="white" if day_only else col, mec=col if day_only else "white",
+               mew=1.2 if day_only else 1.0, zorder=3)
         a.text(x, ty, lab, ha=ha, va="top", fontsize=LAB_FS, color=INK, linespacing=1.12, zorder=4,
                path_effects=HALO)
 
@@ -456,7 +469,7 @@ def fig3():
         for r, key in [(1, "flood"), (2, "slide"), (3, "warn")]:
             a = axes[r, c]; col = lanes[r][1]
             a.set_ylim(0, 1); a.set_yticks([]); a.spines["left"].set_visible(False)
-            a.spines["bottom"].set_color(GRID if r < 3 else INK2)
+            a.spines["bottom"].set_color(GRID if r < 3 else INK)
             if r < 3:
                 a.tick_params(axis="x", length=0)
             if first is not None:
@@ -465,7 +478,7 @@ def fig3():
             _place_lane(fig, a, ev[key], col, t0, t1)
             if key == "warn" and ev.get("warn_none"):
                 a.add_patch(Rectangle((0.04, 0.2), 0.92, 0.66, transform=a.transAxes, facecolor="none",
-                                      edgecolor=MUTED, lw=0.6, ls=(0, (2, 1.5))))
+                                      edgecolor=INK, lw=0.6, ls=(0, (2, 1.5))))
                 a.text(0.5, 0.53, ev["warn_none"], transform=a.transAxes, ha="center", va="center",
                        fontsize=6.5, color=INK2, style="italic", linespacing=1.2)
         if first is not None:
@@ -501,9 +514,12 @@ def fig4():
     m = fig.add_subplot(gs[1]); m.set_anchor("W")
 
     # ---- (a) same gauge, comparable rain; district deaths as one dot each ----   [Q2, Y4, I7, A1, A6]
-    cols = [("June 2017", 343, 121), ("July 2026", 287, 1)]
+    # R1 revision: 2026 deaths 1 (BDRCS SitRep 3, 12 Jul) to 3 (MoDMR relief table, 15 Jul, in BDRCS SitRep 4);
+    # 2017: 121 press count, 97 confirmed by WHO by 16 Jun. Hollow dots = deaths in the later count only.
+    cols = [("June 2017", 343, 121, 0, "press count, 13–19 Jun; WHO confirmed 97 by 16 Jun"),
+            ("July 2026", 287, 1, 2, "1 (BDRCS, 12 Jul) to 3 (MoDMR,\n15 Jul); cause not stated")]
     n = 11
-    for j, (yr, rain, dead) in enumerate(cols):
+    for j, (yr, rain, dead, extra, src) in enumerate(cols):
         r = fig.add_subplot(left[0, j]); u = fig.add_subplot(left[1, j])
         r.barh([0], [400], height=0.42, color=BAND, lw=0, zorder=0)
         r.barh([0], [rain], height=0.42, color=RAIN, lw=0)
@@ -511,14 +527,16 @@ def fig4():
         r.text(0, 0.55, yr, fontsize=8, fontweight="bold", color=INK, va="bottom")
         r.text(rain + 8, 0, f"{rain} mm", fontsize=6.5, color=INK, va="center")
         r.text(0, -0.5, "peak 24-h rain, Rangamati gauge", fontsize=6.0, color=INK2, va="top")
-        xx = np.arange(dead) % n; yy = -(np.arange(dead) // n)
-        u.scatter(xx, yy, s=17, color=SLIDE, lw=0)
-        u.set_xlim(-0.7, n - 0.3); u.set_ylim(-n + 0.4, 2.2); u.set_aspect("equal"); u.axis("off")
-        u.text(-0.5, 1.0, f"{dead}", fontsize=13, fontweight="bold", color=SLIDE, va="bottom")
-        u.text(-0.5 + (2.6 if dead > 9 else 1.0), 1.15, ("deaths" if dead > 1 else "death") + " in the district",
-               fontsize=6.5, color=INK, va="bottom")
-        if dead == 1:
-            u.text(1.0, 0, "cause not stated\nin the source", fontsize=6.0, color=INK2, va="center")
+        k = np.arange(dead + extra); xx = k % n; yy = -(k // n)
+        u.scatter(xx[:dead], yy[:dead], s=17, color=SLIDE, lw=0)
+        if extra:
+            u.scatter(xx[dead:], yy[dead:], s=17, facecolor="none", edgecolor=SLIDE, lw=0.8)
+        u.set_xlim(-0.7, n - 0.3); u.set_ylim(-n - 0.6, 2.2); u.set_aspect("equal"); u.axis("off")
+        lab = f"{dead}" if not extra else f"{dead}–{dead + extra}"
+        u.text(-0.5, 1.0, lab, fontsize=13, fontweight="bold", color=SLIDE, va="bottom")
+        u.text(-0.5 + (2.6 if dead > 9 or extra else 1.0), 1.15, "deaths in the district", fontsize=6.5, color=INK, va="bottom")
+        u.text(-0.5 if dead > 9 else 3.2, -10.75 if dead > 9 else 0, src, fontsize=5.8, color=INK2,
+               va="top" if dead > 9 else "center", zorder=5, path_effects=HALO)
         if j == 0:
             letter(r, "a", x=-0.02, y=1.0)
     # ---- (b) where the identifiable 2026 landslide deaths fell ----       [L3, I7, I9]
@@ -541,7 +559,7 @@ def fig4():
            zorder=6, path_effects=HALO)
     # Rangamati: many incidents, one death of unstated cause -> hollow, not counted     [I7]
     m.scatter(RANGAMATI[1], RANGAMATI[0], s=scale, facecolor="white", edgecolor=SLIDE, lw=1.0, zorder=5)
-    m.text(RANGAMATI[1] + 0.06, RANGAMATI[0] + 0.02, "Rangamati\n126 incidents,\n1 death,\ncause not stated",
+    m.text(RANGAMATI[1] + 0.06, RANGAMATI[0] + 0.02, "Rangamati\n126 incidents,\n1–3 deaths,\ncause not stated",
            ha="left", va="center", fontsize=6.0, color=INK, zorder=6, path_effects=HALO)
     scalebar(m, 92.32, 20.93)
     heading(m, "Identifiable landslide deaths, July 2026: 13 of 21 in the camps")
@@ -577,15 +595,22 @@ def fig5():
         yrs = np.array(x.index); bslope = mk["sen_slope_per_year"]
         c0 = np.median(x.values - bslope * (yrs - yrs[0]))
         a.plot(yrs, c0 + bslope * (yrs - yrs[0]), color=SLIDE, lw=1.1, zorder=4)
-        a.text(1981, 385, f"1979–2025 trend {1000 * bslope / x.median():+.0f}% per decade (p = {mk['p']:.2f})",
-               fontsize=6.2, color=SLIDE, ha="left", va="top", zorder=6, path_effects=HALO)
+        a5 = json.loads((REAN / "a5_climate_r1.json").read_text())["points"][pt]
+        pw = a5["power_47y"]["power_by_trend_pct_per_decade"]; mdt = a5["power_47y"]["min_detectable_trend_80pct_power"]
+        trend = 1000 * bslope / x.median()
+        tx = np.array(sorted(int(k) for k in pw))
+        # power at the observed Sen slope of the trend analysis (a5), rounded half up as in Supplementary Table 7
+        pw_here = float(np.interp(a5["era5land_am24_1979_2025"]["sen_pct_median_per_decade"], tx, [pw[str(k)] for k in tx]))
+        a.text(1981, 385, f"1979–2025: {trend:+.0f}% per decade, p = {mk['p']:.2f}\n"
+               f"power to detect it {int(100 * pw_here + 0.5 + 1e-9)}%; 80% power needs ≥{mdt}%",
+               fontsize=6.0, color=SLIDE, ha="left", va="top", zorder=6, path_effects=HALO, linespacing=1.2)
         for yr in (2017, 2023):
             a.scatter([yr], [s[yr]], s=30, facecolor="none", edgecolor=INK, lw=0.9, zorder=5)
             a.annotate(str(yr), (yr, s[yr]), xytext=(-14, 16 if yr == 2017 else -14), textcoords="offset points",
                        ha="center", va="center", fontsize=6, color=INK, zorder=6, path_effects=HALO,
-                       arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.5, shrinkA=0, shrinkB=3))
+                       arrowprops=dict(arrowstyle="-", color=INK, lw=0.5, shrinkA=0, shrinkB=3))
         if len(part):
-            a.scatter(part.index, part.values, s=30, facecolor="none", edgecolor=MUTED, lw=0.9, ls=(0, (1, 1)), zorder=5)
+            a.scatter(part.index, part.values, s=30, facecolor="none", edgecolor=INK, lw=0.9, ls=(0, (1, 1)), zorder=5)
         heading(a, pt)
         letter(a, lab, x=-0.02 if lab == "b" else -0.1)
         a.set_xlim(1948, 2029); a.set_ylim(0, 400); a.set_yticks([0, 100, 200, 300, 400])
@@ -620,7 +645,7 @@ def fig6():
     inwin = [(lo >= w0 - pd.Timedelta(hours=3)) and (lo < w1) for lo in bins[:-1]]
     a.axvspan(w0, w1, color=SLIDE_T, lw=0, zorder=0)
     a.bar(bins[:-1], cnt, width=pd.Timedelta(hours=3) * 0.86, align="edge",
-          color=[SLIDE if i else "#b9b7b0" for i in inwin], lw=0, zorder=2)
+          color=[SLIDE if i else INK for i in inwin], lw=0, zorder=2)
     a.text(w0 + (w1 - w0) / 2, 0.98, "observed\nfailures", transform=a.get_xaxis_transform(), ha="center",
            va="top", fontsize=6.3, color=SLIDE, fontweight="bold")
     med = t.median(); lead = (w0 - med).total_seconds() / 3600
@@ -635,20 +660,35 @@ def fig6():
     heading(a, "Modelled first failure, June 2017 (BST)")
     letter(a, "a", x=-0.08)
 
-    hi = float(max(x.max(), y.max())) * 1.06
+    # (b) R1 revision: PEAK unstable share during each storm, every admissible set, anchored forcing
+    #     (reanalysis/a4_trigrs_ensemble.py; the submitted end-of-output metric was biased against 2026)
+    a4 = pd.read_csv(REAN / "a4_trigrs_runs.csv")
+    a4 = a4[a4.forcing == "anchor"].drop_duplicates(["i", "product", "year"], keep="last")
+    pv = a4.pivot_table(index=["i", "product"], columns="year", values=["hill_max", "hill_prestorm", "fail_all_in_window"], aggfunc="first")
+    ok = (pv[("hill_prestorm", 2017)] < 0.05) & (pv[("hill_prestorm", 2026)] < 0.05)
+    pv = pv[ok]
+    X, Y = 100 * pv[("hill_max", 2017)], 100 * pv[("hill_max", 2026)]
+    tfit = pv[("fail_all_in_window", 2017)] > 0
+    up_all, dn_all = int(((Y - X) > 0.5).sum()), int(((X - Y) > 0.5).sum())
+    up_fit, dn_fit = int(((Y - X)[tfit] > 0.5).sum()), int(((X - Y)[tfit] > 0.5).sum())
+    assert (int(ok.sum()), int(tfit.sum()), up_all, dn_all, up_fit, dn_fit) == (675, 97, 89, 78, 51, 11), \
+        (int(ok.sum()), int(tfit.sum()), up_all, dn_all, up_fit, dn_fit)                    # FINDINGS.md A4
+    hi = 45.0
     b.fill_between([0, hi], [0, hi], [hi, hi], color=SLIDE_T, lw=0, zorder=0)
     b.plot([0, hi], [0, hi], color=INK2, lw=0.6, ls=(0, (3, 2)))
-    for prod, col, mk, lab in (("era5land", RAIN, "o", "ERA5-Land"), ("imerg", WARN, "D", "IMERG")):
-        mm = fit["product"] == prod
-        b.scatter(x[mm], y[mm], s=11 if mk == "o" else 9, marker=mk, color=col, alpha=0.85, edgecolor="white",
+    b.scatter(X[~tfit], Y[~tfit], s=6, facecolor="none", edgecolor=INK, lw=0.4, label=f"other admissible runs ({int((~tfit).sum())})", zorder=2)
+    prod = pv.index.get_level_values(1)
+    for pr, col, mk, lab in (("era5land", RAIN, "o", "fit 2017 timing, ERA5-Land"), ("imerg", WARN, "D", "fit 2017 timing, IMERG")):
+        mm = tfit & (prod == pr)
+        b.scatter(X[mm], Y[mm], s=11 if mk == "o" else 9, marker=mk, color=col, alpha=0.9, edgecolor="white",
                   lw=0.3, label=lab, zorder=3)
-    b.text(0.04 * hi, 0.93 * hi, f"more unstable in 2026\n{n_up} of {len(fit)} runs", fontsize=6.3, color=SLIDE,
-           fontweight="bold", va="top")
-    b.text(0.97 * hi, 0.05 * hi, "less unstable", fontsize=6.2, color=INK2, ha="right")
+    b.text(0.04 * hi, 0.95 * hi, f"higher peak in 2026\nall: {up_all} of {len(X)}\nfit: {up_fit} of {int(tfit.sum())}",
+           fontsize=6.2, color=SLIDE, fontweight="bold", va="top")
+    b.text(0.97 * hi, 0.30 * hi, f"lower in 2026\nall: {dn_all}; fit: {dn_fit}", fontsize=6.2, color=INK2, ha="right")
     b.set_xlim(0, hi); b.set_ylim(0, hi); b.set_aspect("equal")
-    b.set_xlabel("Unstable hillslope, 2017 (%)"); b.set_ylabel("Unstable hillslope, 2026 (%)")
-    b.legend(frameon=False, loc="lower right", bbox_to_anchor=(1.0, 0.1), handletextpad=0.2)
-    heading(b, "Runs that fit 2017 timing, replayed with 2026 rain")
+    b.set_xlabel("Peak unstable hillslope, 2017 (%)"); b.set_ylabel("Peak unstable hillslope, 2026 (%)")
+    b.legend(frameon=True, facecolor="white", edgecolor="none", framealpha=0.92, loc="lower right", bbox_to_anchor=(1.02, 0.0), handletextpad=0.2, fontsize=5.8, borderpad=0.3).set_zorder(6)
+    heading(b, "Same parameter sets, 2026 rain")
     letter(b, "b", x=-0.2)
     save(fig, "fig6_models")
 
@@ -799,8 +839,8 @@ def fig7():
                          "Chattogram": (91.92, 22.36), "Cox's Bazar": (92.08, 21.55)}.items():
         ax.text(lo, la, zat(lo, la) + 300, nm, fontsize=6.2, style="italic", color=INK2, ha="center", zorder=7,
                 path_effects=HALO)
-    ax.text(91.80, 21.25, 0, "Bay of Bengal", fontsize=6.2, style="italic", color="#6d8597", ha="center", zorder=7)
-    ax.text(92.80, 22.00, zat(92.80, 22.00) + 250, "MYANMAR", fontsize=6.0, color=MUTED, ha="center", zorder=7)
+    ax.text(91.80, 21.25, 0, "Bay of Bengal", fontsize=6.2, style="italic", color=INK, ha="center", zorder=7)
+    ax.text(92.80, 22.00, zat(92.80, 22.00) + 250, "MYANMAR", fontsize=6.0, color=INK, ha="center", zorder=7)
 
     for art in ax.collections + ax.lines + ax.texts:     # the 3-D axes is square; overlays run to the page edge
         art.set_clip_on(False)
@@ -855,7 +895,11 @@ def fig7():
         l0, l1 = [(win[0] - h).total_seconds() / 3600 for h in (h1, h0)]
         a.annotate("", xy=(win[0], yy + 22), xytext=(h0, yy + 22),
                    arrowprops=dict(arrowstyle="-|>", lw=0.6, color=INK, mutation_scale=4, shrinkA=0, shrinkB=0))
-        a.text(h0 - pd.Timedelta(hours=1), yy + 22, f"{math.floor(l0)}–{math.ceil(l1)} h", fontsize=6.3,
+        a2s = json.loads((REAN / "a2_leadtime_sensitivity.json").read_text())["summary"]
+        rng_ = [min(a2s[pl]["emp24_lead_h_range_gauge_variants" if v == 57.4 else "inst24_lead_h_range_gauge_variants"][0] for pl in a2s),
+                max(a2s[pl]["emp24_lead_h_range_gauge_variants" if v == 57.4 else "inst24_lead_h_range_gauge_variants"][1] for pl in a2s)]
+        lab_ = f"≥{math.floor(rng_[0])} h" if v == 57.4 else f"{rng_[0]:+.1f} to {rng_[1]:+.1f} h"
+        a.text(h0 - pd.Timedelta(hours=1), yy + 22, lab_, fontsize=6.3,
                fontweight="bold", ha="right", va="center", color=INK)
     a.set_xlim(t0, t1); a.set_ylim(0, 380); a.set_yticks([0, 200])
     a.xaxis.set_major_locator(mdates.DayLocator()); a.xaxis.set_major_formatter(mdates.DateFormatter("%d Jun"))
@@ -865,13 +909,15 @@ def fig7():
 
     # ---- L2: Rangamati deaths, one dot each, under comparable gauge rain ----   [A1, A6, Y4, I7]
     r = (XL, 0.012, cw, 0.168); a = mini(_slot(fig, r, "Rangamati district deaths"))
-    for j, (lab, rain, n) in enumerate([("June 2017", 343, 121), ("July 2026", 287, 1)]):
+    for j, (lab, rain, n, ex) in enumerate([("June 2017", 343, 121, 0), ("July 2026", 287, 1, 2)]):   # 2026: 1 (BDRCS) to 3 (MoDMR)
         x0 = j * 14.5
-        xx = x0 + np.arange(n) % 11; yy = -(np.arange(n) // 11)
-        a.scatter(xx, yy, s=2.6, color=SLIDE, lw=0)
+        k_ = np.arange(n + ex); xx = x0 + k_ % 11; yy = -(k_ // 11)
+        a.scatter(xx[:n], yy[:n], s=2.6, color=SLIDE, lw=0)
+        if ex:
+            a.scatter(xx[n:], yy[n:], s=2.6, facecolor="none", edgecolor=SLIDE, lw=0.4)
         a.text(x0, 6.2, f"{lab}\n{rain} mm in 24 h", fontsize=6.1, color=INK2, va="bottom")
-        a.text(x0, 1.0, f"{n}", fontsize=9, fontweight="bold", color=SLIDE, va="bottom")
-        a.text(x0 + (4.9 if n > 9 else 1.9), 1.3, "deaths" if n > 1 else "death", fontsize=6.1, color=INK2, va="bottom")
+        a.text(x0, 1.0, f"{n}" if not ex else f"{n}–{n + ex}", fontsize=9, fontweight="bold", color=SLIDE, va="bottom")
+        a.text(x0 + (4.9 if n > 9 or ex else 1.9), 1.3, "deaths", fontsize=6.1, color=INK2, va="bottom")
     a.set_xlim(-1, 27); a.set_ylim(-11, 10.5); a.set_aspect("equal"); a.axis("off")
     leader(r, "left", 92.20, 22.64)
 
@@ -899,22 +945,28 @@ def fig7():
     bins = pd.date_range("2017-06-11 12:00", "2017-06-13 18:00", freq="3h")
     cnt, _ = np.histogram(tt, bins=bins)
     a.axvspan(*win, color=SLIDE_T, lw=0)
-    a.bar(bins[:-1], cnt, width=pd.Timedelta(hours=3) * 0.85, align="edge", color="#b9b7b0", lw=0)
+    a.bar(bins[:-1], cnt, width=pd.Timedelta(hours=3) * 0.85, align="edge", color=INK, lw=0)
     a.axvline(tt.median(), color=INK, lw=0.6, ls=(0, (2, 1)))
     a.text(tt.median() + pd.Timedelta(hours=2), cnt.max() * 0.95, "median\n23.5 h early", fontsize=6.0, va="top")
     a.set_xlim(bins[0], bins[-1]); a.set_yticks([])
     a.xaxis.set_major_locator(mdates.DayLocator()); a.xaxis.set_major_formatter(mdates.DateFormatter("%d Jun"))
     a.set_title("first failure, 2017", fontsize=6.1, pad=1.5, color=INK2)
-    rp = pd.read_csv(MRES / "replay2026_2017.csv"); fit = rp[rp.share_fail_triggered_in_window > 0]
-    x, y = 100 * fit.share_hill_cells_fs_lt1_final, 100 * fit.r26_share_hill_cells_fs_lt1_final
-    hi = float(max(x.max(), y.max())) * 1.05
+    a4 = pd.read_csv(REAN / "a4_trigrs_runs.csv")
+    a4 = a4[a4.forcing == "anchor"].drop_duplicates(["i", "product", "year"], keep="last")
+    pv = a4.pivot_table(index=["i", "product"], columns="year", values=["hill_max", "hill_prestorm", "fail_all_in_window"], aggfunc="first")
+    pv = pv[(pv[("hill_prestorm", 2017)] < 0.05) & (pv[("hill_prestorm", 2026)] < 0.05)]
+    fitm = pv[("fail_all_in_window", 2017)] > 0
+    x, y = 100 * pv[("hill_max", 2017)], 100 * pv[("hill_max", 2026)]
+    hi = 45.0
     b2.fill_between([0, hi], [0, hi], [hi, hi], color=SLIDE_T, lw=0)
     b2.plot([0, hi], [0, hi], color=INK2, lw=0.4, ls=(0, (2, 1)))
-    b2.scatter(x, y, s=2.2, color=FLOOD, lw=0)
+    b2.scatter(x[~fitm], y[~fitm], s=2.0, facecolor="none", edgecolor=INK, lw=0.3)
+    b2.scatter(x[fitm], y[fitm], s=2.2, color=FLOOD, lw=0)
     b2.set_xlim(0, hi); b2.set_ylim(0, hi); b2.set_xticks([0, 40]); b2.set_yticks([0, 40])
-    b2.set_title("2026 vs 2017 (%)", fontsize=6.1, pad=1.5, color=INK2)
-    b2.text(0.97 * hi, 0.04 * hi, f"{int((y > x).sum())} of {len(fit)}\nabove line", fontsize=6.0, color=SLIDE,
-            va="bottom", ha="right", fontweight="bold")
+    b2.set_title("peak, 2026 vs 2017 (%)", fontsize=6.1, pad=1.5, color=INK2)
+    up_, dn_ = int(((y - x)[fitm] > 0.5).sum()), int(((x - y)[fitm] > 0.5).sum())
+    b2.text(0.97 * hi, 0.04 * hi, f"{up_} higher,\n{dn_} lower", fontsize=6.0, color=SLIDE,
+            va="bottom", ha="right", fontweight="bold", path_effects=HALO, zorder=6)
     leader(r, "left", *RANGAMATI[::-1])
 
     # ---- R2: rainfall climatology at Bandarban ----   [W2-W6]
@@ -936,10 +988,10 @@ def fig7():
     # ---- R3: flood model of the Sangu at Bandarban, the three storms aligned on the recorded peak day ----
     r = (XR, 0.160, cw, 0.180); a = mini(_slot(fig, r, "Sangu flood model"))
     a.axvspan(0, 1, color="#d6f1e6", lw=0)
-    for (ev, (name, a0, a1, obs)), shade in zip(FLOOD_EV.items(), ("#8a8984", "#52514e", FLOOD)):
+    for (ev, (name, a0, a1, obs)), shade, lsty in zip(FLOOD_EV.items(), (INK, INK, FLOOD), ((0, (2.5, 1.2)), "-", "-")):
         ref = pd.read_csv(MRES / "lisflood" / f"{ev}_fr1" / "town_depth.csv", index_col=0, parse_dates=True).depth_m
         days = (ref.index - pd.Timestamp(obs)).total_seconds() / 86400
-        a.plot(days, ref.values, color=shade, lw=0.9)
+        a.plot(days, ref.values, color=shade, lw=0.9, ls=lsty)
         keep = days <= 3.9
         a.text(min(days[keep][-1], 3.9) + 0.1, ref.values[keep][-1] + {"2017": 0.8, "2023": -1.6, "2026": 0.6}[ev], ev,
                fontsize=6.0, color=shade, ha="left" if days[keep][-1] < 3.5 else "right")
@@ -952,7 +1004,7 @@ def fig7():
     #      [F3, G1, H2, H3, I2, I4, I5, Y4, R4, I10]
     BX = [0.105, 0.862, 0.79, 0.126]
     fig.add_artist(FancyBboxPatch((BX[0], BX[1]), BX[2], BX[3], boxstyle="round,pad=0,rounding_size=0.006",
-                                  transform=fig.transFigure, facecolor="white", edgecolor="#b9b8b3", lw=0.6,
+                                  transform=fig.transFigure, facecolor="white", edgecolor=INK, lw=0.6,
                                   alpha=0.70, zorder=2))
     bx = fig.add_axes(BX, zorder=5); bx.set_xlim(0, 1); bx.set_ylim(0, 1); bx.axis("off"); bx.patch.set_alpha(0)
     sym = [(dict(marker="o", ms=3, mfc=SLIDE, mec=SLIDE), "failure, 13 Jun 2017"),
@@ -966,9 +1018,9 @@ def fig7():
         else:
             bx.plot([x0, x0 + 0.016], [y0, y0], color=INK, lw=1.2)
         bx.text(x0 + 0.024, y0, lab, fontsize=6.0, color=INK, va="center")
-    bx.plot([0.015, 0.985], [0.77, 0.77], color="#d4d3ce", lw=0.5)
+    bx.plot([0.015, 0.985], [0.77, 0.77], color=INK, lw=0.4)
     ev3 = [("June 2017", "none dedicated to either hazard", "no sheltering documented",
-            "~150–170 (Rangamati 121)", "#b9b7b0"),
+            "~150–170 (Rangamati 121)", INK),
            ("August 2023", "FFWC bulletin (24–48 h), BMD alert", "33,000 sheltered",
             "10, flood and landslides", "#f3c55a"),
            ("July 2026", "tiered bulletins by upazila", "38,422 in 1,047 shelters",
@@ -978,7 +1030,7 @@ def fig7():
         bx.add_patch(Rectangle((c0 + 0.012, 0.07), 0.004, 0.63, color=col, lw=0))
         bx.text(c0 + 0.024, 0.70, nm, fontsize=7, fontweight="bold", color=INK, va="top")
         for k, (lab, txt) in enumerate((("warning", w_), ("action", s1), ("deaths", dth))):
-            bx.text(c0 + 0.024, 0.50 - k * 0.15, lab, fontsize=6.0, color=MUTED, va="top")
+            bx.text(c0 + 0.024, 0.50 - k * 0.15, lab, fontsize=6.0, color=INK, va="top")
             bx.text(c0 + 0.092, 0.50 - k * 0.15, txt, fontsize=6.0, color=INK, va="top")
     # the terrain runs past the page on purpose, so the page itself is the frame (no tight bbox)
     fig.savefig(OUT / "fig7_overview.pdf", facecolor=SEA)

@@ -1,0 +1,1545 @@
+{
+ "n_events": 37,
+ "years": [
+  1979,
+  2025
+ ],
+ "modes": {
+  "raw": {
+   "empirical_24h_57.4": {
+    "pod": 0.49,
+    "k": 18,
+    "n": 37,
+    "wilson90": [
+     0.36,
+     0.62
+    ],
+    "alarm_days_per_season": {
+     "Bandarban": 6.8,
+     "Chittagong": 9.6,
+     "Cox's Bazar": 12.4,
+     "Khagrachari": 5.6,
+     "Rangamati": 5.3
+    },
+    "episodes_per_season_gap0": {
+     "Bandarban": 3.2,
+     "Chittagong": 4.3,
+     "Cox's Bazar": 5.2,
+     "Khagrachari": 2.8,
+     "Rangamati": 2.7
+    },
+    "episodes_per_season_gap1": {
+     "Bandarban": 3.1,
+     "Chittagong": 4.1,
+     "Cox's Bazar": 5.0,
+     "Khagrachari": 2.8,
+     "Rangamati": 2.6
+    },
+    "episodes_per_season_gap2": {
+     "Bandarban": 3.1,
+     "Chittagong": 4.0,
+     "Cox's Bazar": 4.8,
+     "Khagrachari": 2.7,
+     "Rangamati": 2.6
+    },
+    "mean_days_per_episode_gap0": {
+     "Bandarban": 2.12,
+     "Chittagong": 2.24,
+     "Cox's Bazar": 2.37,
+     "Khagrachari": 2.0,
+     "Rangamati": 1.98
+    },
+    "range_days": [
+     5.3,
+     12.4
+    ],
+    "range_episodes_gap1": [
+     2.6,
+     5.0
+    ],
+    "precision_floor_2001_2017": {
+     "episodes": 312,
+     "with_inventory_landslide": 9,
+     "share": 0.029
+    },
+    "f1_floor": 0.055
+   },
+   "empirical_72h_130": {
+    "pod": 0.46,
+    "k": 17,
+    "n": 37,
+    "wilson90": [
+     0.33,
+     0.59
+    ],
+    "alarm_days_per_season": {
+     "Bandarban": 5.8,
+     "Chittagong": 10.0,
+     "Cox's Bazar": 13.3,
+     "Khagrachari": 5.0,
+     "Rangamati": 4.6
+    },
+    "episodes_per_season_gap0": {
+     "Bandarban": 1.7,
+     "Chittagong": 2.8,
+     "Cox's Bazar": 3.5,
+     "Khagrachari": 1.5,
+     "Rangamati": 1.4
+    },
+    "episodes_per_season_gap1": {
+     "Bandarban": 1.7,
+     "Chittagong": 2.8,
+     "Cox's Bazar": 3.4,
+     "Khagrachari": 1.5,
+     "Rangamati": 1.4
+    },
+    "episodes_per_season_gap2": {
+     "Bandarban": 1.7,
+     "Chittagong": 2.7,
+     "Cox's Bazar": 3.3,
+     "Khagrachari": 1.5,
+     "Rangamati": 1.4
+    },
+    "mean_days_per_episode_gap0": {
+     "Bandarban": 3.32,
+     "Chittagong": 3.6,
+     "Cox's Bazar": 3.85,
+     "Khagrachari": 3.24,
+     "Rangamati": 3.26
+    },
+    "range_days": [
+     4.6,
+     13.3
+    ],
+    "range_episodes_gap1": [
+     1.4,
+     3.4
+    ],
+    "precision_floor_2001_2017": {
+     "episodes": 193,
+     "with_inventory_landslide": 9,
+     "share": 0.047
+    },
+    "f1_floor": 0.085
+   },
+   "installed_24h_200": {
+    "pod": 0.0,
+    "k": 0,
+    "n": 37,
+    "wilson90": [
+     0.0,
+     0.07
+    ],
+    "alarm_days_per_season": {
+     "Bandarban": 0.1,
+     "Chittagong": 0.1,
+     "Cox's Bazar": 0.0,
+     "Khagrachari": 0.1,
+     "Rangamati": 0.1
+    },
+    "episodes_per_season_gap0": {
+     "Bandarban": 0.1,
+     "Chittagong": 0.1,
+     "Cox's Bazar": 0.0,
+     "Khagrachari": 0.1,
+     "Rangamati": 0.1
+    },
+    "episodes_per_season_gap1": {
+     "Bandarban": 0.1,
+     "Chittagong": 0.1,
+     "Cox's Bazar": 0.0,
+     "Khagrachari": 0.1,
+     "Rangamati": 0.1
+    },
+    "episodes_per_season_gap2": {
+     "Bandarban": 0.1,
+     "Chittagong": 0.1,
+     "Cox's Bazar": 0.0,
+     "Khagrachari": 0.1,
+     "Rangamati": 0.1
+    },
+    "mean_days_per_episode_gap0": {
+     "Bandarban": 1.75,
+     "Chittagong": 2.0,
+     "Cox's Bazar": 1.0,
+     "Khagrachari": 1.33,
+     "Rangamati": 1.75
+    },
+    "range_days": [
+     0.0,
+     0.1
+    ],
+    "range_episodes_gap1": [
+     0.0,
+     0.1
+    ],
+    "precision_floor_2001_2017": {
+     "episodes": 7,
+     "with_inventory_landslide": 0,
+     "share": 0.0
+    }
+   },
+   "installed_72h_350": {
+    "pod": 0.03,
+    "k": 1,
+    "n": 37,
+    "wilson90": [
+     0.01,
+     0.11
+    ],
+    "alarm_days_per_season": {
+     "Bandarban": 0.2,
+     "Chittagong": 0.1,
+     "Cox's Bazar": 0.1,
+     "Khagrachari": 0.0,
+     "Rangamati": 0.1
+    },
+    "episodes_per_season_gap0": {
+     "Bandarban": 0.1,
+     "Chittagong": 0.0,
+     "Cox's Bazar": 0.0,
+     "Khagrachari": 0.0,
+     "Rangamati": 0.0
+    },
+    "episodes_per_season_gap1": {
+     "Bandarban": 0.1,
+     "Chittagong": 0.0,
+     "Cox's Bazar": 0.0,
+     "Khagrachari": 0.0,
+     "Rangamati": 0.0
+    },
+    "episodes_per_season_gap2": {
+     "Bandarban": 0.1,
+     "Chittagong": 0.0,
+     "Cox's Bazar": 0.0,
+     "Khagrachari": 0.0,
+     "Rangamati": 0.0
+    },
+    "mean_days_per_episode_gap0": {
+     "Bandarban": 2.25,
+     "Chittagong": 3.0,
+     "Cox's Bazar": 3.0,
+     "Khagrachari": 2.0,
+     "Rangamati": 3.0
+    },
+    "range_days": [
+     0.0,
+     0.2
+    ],
+    "range_episodes_gap1": [
+     0.0,
+     0.1
+    ],
+    "precision_floor_2001_2017": {
+     "episodes": 4,
+     "with_inventory_landslide": 0,
+     "share": 0.0
+    }
+   },
+   "community_96_24h_or_185_48h": {
+    "pod": 0.3,
+    "k": 11,
+    "n": 37,
+    "wilson90": [
+     0.19,
+     0.43
+    ],
+    "alarm_days_per_season": {
+     "Bandarban": 1.9,
+     "Chittagong": 2.8,
+     "Cox's Bazar": 3.5,
+     "Khagrachari": 1.4,
+     "Rangamati": 1.4
+    },
+    "episodes_per_season_gap0": {
+     "Bandarban": 0.9,
+     "Chittagong": 1.4,
+     "Cox's Bazar": 1.8,
+     "Khagrachari": 0.8,
+     "Rangamati": 0.7
+    },
+    "episodes_per_season_gap1": {
+     "Bandarban": 0.9,
+     "Chittagong": 1.4,
+     "Cox's Bazar": 1.8,
+     "Khagrachari": 0.8,
+     "Rangamati": 0.6
+    },
+    "episodes_per_season_gap2": {
+     "Bandarban": 0.9,
+     "Chittagong": 1.4,
+     "Cox's Bazar": 1.7,
+     "Khagrachari": 0.8,
+     "Rangamati": 0.6
+    },
+    "mean_days_per_episode_gap0": {
+     "Bandarban": 2.12,
+     "Chittagong": 1.96,
+     "Cox's Bazar": 1.95,
+     "Khagrachari": 1.83,
+     "Rangamati": 2.1
+    },
+    "range_days": [
+     1.4,
+     3.5
+    ],
+    "range_episodes_gap1": [
+     0.6,
+     1.8
+    ],
+    "precision_floor_2001_2017": {
+     "episodes": 100,
+     "with_inventory_landslide": 6,
+     "share": 0.06
+    },
+    "f1_floor": 0.1
+   }
+  },
+  "qm": {
+   "empirical_24h_57.4": {
+    "pod": 0.57,
+    "k": 21,
+    "n": 37,
+    "wilson90": [
+     0.43,
+     0.69
+    ],
+    "alarm_days_per_season": {
+     "Bandarban": 14.3,
+     "Chittagong": 20.1,
+     "Cox's Bazar": 25.9,
+     "Khagrachari": 13.7,
+     "Rangamati": 11.9
+    },
+    "episodes_per_season_gap0": {
+     "Bandarban": 6.0,
+     "Chittagong": 7.2,
+     "Cox's Bazar": 8.8,
+     "Khagrachari": 5.8,
+     "Rangamati": 5.0
+    },
+    "episodes_per_season_gap1": {
+     "Bandarban": 5.7,
+     "Chittagong": 6.8,
+     "Cox's Bazar": 8.0,
+     "Khagrachari": 5.5,
+     "Rangamati": 4.9
+    },
+    "episodes_per_season_gap2": {
+     "Bandarban": 5.6,
+     "Chittagong": 6.6,
+     "Cox's Bazar": 7.4,
+     "Khagrachari": 5.3,
+     "Rangamati": 4.7
+    },
+    "mean_days_per_episode_gap0": {
+     "Bandarban": 2.36,
+     "Chittagong": 2.78,
+     "Cox's Bazar": 2.95,
+     "Khagrachari": 2.34,
+     "Rangamati": 2.35
+    },
+    "range_days": [
+     11.9,
+     25.9
+    ],
+    "range_episodes_gap1": [
+     4.9,
+     8.0
+    ],
+    "precision_floor_2001_2017": {
+     "episodes": 542,
+     "with_inventory_landslide": 12,
+     "share": 0.022
+    },
+    "f1_floor": 0.042
+   },
+   "empirical_72h_130": {
+    "pod": 0.54,
+    "k": 20,
+    "n": 37,
+    "wilson90": [
+     0.41,
+     0.67
+    ],
+    "alarm_days_per_season": {
+     "Bandarban": 15.2,
+     "Chittagong": 22.6,
+     "Cox's Bazar": 29.9,
+     "Khagrachari": 13.1,
+     "Rangamati": 12.2
+    },
+    "episodes_per_season_gap0": {
+     "Bandarban": 3.8,
+     "Chittagong": 5.3,
+     "Cox's Bazar": 6.4,
+     "Khagrachari": 3.4,
+     "Rangamati": 3.3
+    },
+    "episodes_per_season_gap1": {
+     "Bandarban": 3.7,
+     "Chittagong": 5.1,
+     "Cox's Bazar": 6.0,
+     "Khagrachari": 3.3,
+     "Rangamati": 3.2
+    },
+    "episodes_per_season_gap2": {
+     "Bandarban": 3.7,
+     "Chittagong": 5.1,
+     "Cox's Bazar": 5.6,
+     "Khagrachari": 3.3,
+     "Rangamati": 3.2
+    },
+    "mean_days_per_episode_gap0": {
+     "Bandarban": 3.97,
+     "Chittagong": 4.3,
+     "Cox's Bazar": 4.68,
+     "Khagrachari": 3.89,
+     "Rangamati": 3.73
+    },
+    "range_days": [
+     12.2,
+     29.9
+    ],
+    "range_episodes_gap1": [
+     3.2,
+     6.0
+    ],
+    "precision_floor_2001_2017": {
+     "episodes": 374,
+     "with_inventory_landslide": 11,
+     "share": 0.029
+    },
+    "f1_floor": 0.055
+   },
+   "installed_24h_200": {
+    "pod": 0.22,
+    "k": 8,
+    "n": 37,
+    "wilson90": [
+     0.13,
+     0.34
+    ],
+    "alarm_days_per_season": {
+     "Bandarban": 1.4,
+     "Chittagong": 2.1,
+     "Cox's Bazar": 2.4,
+     "Khagrachari": 0.9,
+     "Rangamati": 1.1
+    },
+    "episodes_per_season_gap0": {
+     "Bandarban": 0.7,
+     "Chittagong": 1.2,
+     "Cox's Bazar": 1.4,
+     "Khagrachari": 0.5,
+     "Rangamati": 0.6
+    },
+    "episodes_per_season_gap1": {
+     "Bandarban": 0.7,
+     "Chittagong": 1.2,
+     "Cox's Bazar": 1.4,
+     "Khagrachari": 0.5,
+     "Rangamati": 0.6
+    },
+    "episodes_per_season_gap2": {
+     "Bandarban": 0.7,
+     "Chittagong": 1.2,
+     "Cox's Bazar": 1.4,
+     "Khagrachari": 0.5,
+     "Rangamati": 0.6
+    },
+    "mean_days_per_episode_gap0": {
+     "Bandarban": 1.91,
+     "Chittagong": 1.78,
+     "Cox's Bazar": 1.74,
+     "Khagrachari": 1.68,
+     "Rangamati": 1.73
+    },
+    "range_days": [
+     0.9,
+     2.4
+    ],
+    "range_episodes_gap1": [
+     0.5,
+     1.4
+    ],
+    "precision_floor_2001_2017": {
+     "episodes": 83,
+     "with_inventory_landslide": 5,
+     "share": 0.06
+    },
+    "f1_floor": 0.094
+   },
+   "installed_72h_350": {
+    "pod": 0.32,
+    "k": 12,
+    "n": 37,
+    "wilson90": [
+     0.21,
+     0.46
+    ],
+    "alarm_days_per_season": {
+     "Bandarban": 2.0,
+     "Chittagong": 3.3,
+     "Cox's Bazar": 4.2,
+     "Khagrachari": 1.1,
+     "Rangamati": 1.3
+    },
+    "episodes_per_season_gap0": {
+     "Bandarban": 0.7,
+     "Chittagong": 1.1,
+     "Cox's Bazar": 1.3,
+     "Khagrachari": 0.4,
+     "Rangamati": 0.4
+    },
+    "episodes_per_season_gap1": {
+     "Bandarban": 0.7,
+     "Chittagong": 1.1,
+     "Cox's Bazar": 1.3,
+     "Khagrachari": 0.4,
+     "Rangamati": 0.4
+    },
+    "episodes_per_season_gap2": {
+     "Bandarban": 0.7,
+     "Chittagong": 1.1,
+     "Cox's Bazar": 1.3,
+     "Khagrachari": 0.4,
+     "Rangamati": 0.4
+    },
+    "mean_days_per_episode_gap0": {
+     "Bandarban": 2.94,
+     "Chittagong": 2.94,
+     "Cox's Bazar": 3.14,
+     "Khagrachari": 2.83,
+     "Rangamati": 3.33
+    },
+    "range_days": [
+     1.1,
+     4.2
+    ],
+    "range_episodes_gap1": [
+     0.4,
+     1.3
+    ],
+    "precision_floor_2001_2017": {
+     "episodes": 77,
+     "with_inventory_landslide": 6,
+     "share": 0.078
+    },
+    "f1_floor": 0.125
+   },
+   "community_96_24h_or_185_48h": {
+    "pod": 0.49,
+    "k": 18,
+    "n": 37,
+    "wilson90": [
+     0.36,
+     0.62
+    ],
+    "alarm_days_per_season": {
+     "Bandarban": 7.6,
+     "Chittagong": 11.1,
+     "Cox's Bazar": 14.1,
+     "Khagrachari": 6.4,
+     "Rangamati": 6.0
+    },
+    "episodes_per_season_gap0": {
+     "Bandarban": 3.0,
+     "Chittagong": 4.0,
+     "Cox's Bazar": 4.9,
+     "Khagrachari": 2.6,
+     "Rangamati": 2.6
+    },
+    "episodes_per_season_gap1": {
+     "Bandarban": 2.9,
+     "Chittagong": 3.9,
+     "Cox's Bazar": 4.7,
+     "Khagrachari": 2.6,
+     "Rangamati": 2.5
+    },
+    "episodes_per_season_gap2": {
+     "Bandarban": 2.9,
+     "Chittagong": 3.8,
+     "Cox's Bazar": 4.6,
+     "Khagrachari": 2.6,
+     "Rangamati": 2.5
+    },
+    "mean_days_per_episode_gap0": {
+     "Bandarban": 2.52,
+     "Chittagong": 2.75,
+     "Cox's Bazar": 2.86,
+     "Khagrachari": 2.44,
+     "Rangamati": 2.3
+    },
+    "range_days": [
+     6.0,
+     14.1
+    ],
+    "range_episodes_gap1": [
+     2.5,
+     4.7
+    ],
+    "precision_floor_2001_2017": {
+     "episodes": 293,
+     "with_inventory_landslide": 9,
+     "share": 0.031
+    },
+    "f1_floor": 0.058
+   },
+   "sweep_24h": [
+    {
+     "thr_24h_mm": 40,
+     "pod": 0.62,
+     "pod_band90": [
+      0.49,
+      0.76
+     ],
+     "alarm_days": 27.8,
+     "alarm_days_band90": [
+      26.48,
+      29.1
+     ],
+     "episodes_gap1": 8.9,
+     "episodes_gap1_band90": [
+      8.53,
+      9.2
+     ]
+    },
+    {
+     "thr_24h_mm": 50,
+     "pod": 0.62,
+     "pod_band90": [
+      0.49,
+      0.76
+     ],
+     "alarm_days": 21.1,
+     "alarm_days_band90": [
+      19.95,
+      22.32
+     ],
+     "episodes_gap1": 7.2,
+     "episodes_gap1_band90": [
+      6.86,
+      7.55
+     ]
+    },
+    {
+     "thr_24h_mm": 60,
+     "pod": 0.57,
+     "pod_band90": [
+      0.43,
+      0.7
+     ],
+     "alarm_days": 16.2,
+     "alarm_days_band90": [
+      15.14,
+      17.32
+     ],
+     "episodes_gap1": 5.9,
+     "episodes_gap1_band90": [
+      5.58,
+      6.22
+     ]
+    },
+    {
+     "thr_24h_mm": 70,
+     "pod": 0.54,
+     "pod_band90": [
+      0.41,
+      0.68
+     ],
+     "alarm_days": 12.7,
+     "alarm_days_band90": [
+      11.72,
+      13.72
+     ],
+     "episodes_gap1": 4.9,
+     "episodes_gap1_band90": [
+      4.56,
+      5.24
+     ]
+    },
+    {
+     "thr_24h_mm": 80,
+     "pod": 0.49,
+     "pod_band90": [
+      0.35,
+      0.62
+     ],
+     "alarm_days": 10.4,
+     "alarm_days_band90": [
+      9.51,
+      11.33
+     ],
+     "episodes_gap1": 4.2,
+     "episodes_gap1_band90": [
+      3.91,
+      4.54
+     ]
+    },
+    {
+     "thr_24h_mm": 90,
+     "pod": 0.49,
+     "pod_band90": [
+      0.35,
+      0.62
+     ],
+     "alarm_days": 8.7,
+     "alarm_days_band90": [
+      7.86,
+      9.55
+     ],
+     "episodes_gap1": 3.6,
+     "episodes_gap1_band90": [
+      3.31,
+      3.92
+     ]
+    },
+    {
+     "thr_24h_mm": 100,
+     "pod": 0.49,
+     "pod_band90": [
+      0.35,
+      0.62
+     ],
+     "alarm_days": 7.4,
+     "alarm_days_band90": [
+      6.63,
+      8.2
+     ],
+     "episodes_gap1": 3.2,
+     "episodes_gap1_band90": [
+      2.9,
+      3.52
+     ]
+    },
+    {
+     "thr_24h_mm": 120,
+     "pod": 0.38,
+     "pod_band90": [
+      0.24,
+      0.51
+     ],
+     "alarm_days": 5.2,
+     "alarm_days_band90": [
+      4.55,
+      5.94
+     ],
+     "episodes_gap1": 2.4,
+     "episodes_gap1_band90": [
+      2.08,
+      2.66
+     ]
+    },
+    {
+     "thr_24h_mm": 140,
+     "pod": 0.35,
+     "pod_band90": [
+      0.22,
+      0.49
+     ],
+     "alarm_days": 3.8,
+     "alarm_days_band90": [
+      3.23,
+      4.38
+     ],
+     "episodes_gap1": 1.8,
+     "episodes_gap1_band90": [
+      1.58,
+      2.09
+     ]
+    },
+    {
+     "thr_24h_mm": 160,
+     "pod": 0.3,
+     "pod_band90": [
+      0.16,
+      0.41
+     ],
+     "alarm_days": 2.8,
+     "alarm_days_band90": [
+      2.35,
+      3.31
+     ],
+     "episodes_gap1": 1.4,
+     "episodes_gap1_band90": [
+      1.2,
+      1.63
+     ]
+    },
+    {
+     "thr_24h_mm": 180,
+     "pod": 0.3,
+     "pod_band90": [
+      0.19,
+      0.43
+     ],
+     "alarm_days": 2.2,
+     "alarm_days_band90": [
+      1.75,
+      2.57
+     ],
+     "episodes_gap1": 1.2,
+     "episodes_gap1_band90": [
+      0.96,
+      1.36
+     ]
+    },
+    {
+     "thr_24h_mm": 200,
+     "pod": 0.22,
+     "pod_band90": [
+      0.11,
+      0.32
+     ],
+     "alarm_days": 1.6,
+     "alarm_days_band90": [
+      1.22,
+      1.97
+     ],
+     "episodes_gap1": 0.9,
+     "episodes_gap1_band90": [
+      0.7,
+      1.09
+     ]
+    },
+    {
+     "thr_24h_mm": 220,
+     "pod": 0.22,
+     "pod_band90": [
+      0.11,
+      0.32
+     ],
+     "alarm_days": 1.2,
+     "alarm_days_band90": [
+      0.86,
+      1.49
+     ],
+     "episodes_gap1": 0.7,
+     "episodes_gap1_band90": [
+      0.51,
+      0.83
+     ]
+    },
+    {
+     "thr_24h_mm": 240,
+     "pod": 0.16,
+     "pod_band90": [
+      0.08,
+      0.27
+     ],
+     "alarm_days": 0.8,
+     "alarm_days_band90": [
+      0.59,
+      1.09
+     ],
+     "episodes_gap1": 0.5,
+     "episodes_gap1_band90": [
+      0.38,
+      0.65
+     ]
+    },
+    {
+     "thr_24h_mm": 260,
+     "pod": 0.08,
+     "pod_band90": [
+      0.03,
+      0.16
+     ],
+     "alarm_days": 0.5,
+     "alarm_days_band90": [
+      0.33,
+      0.73
+     ],
+     "episodes_gap1": 0.3,
+     "episodes_gap1_band90": [
+      0.22,
+      0.45
+     ]
+    },
+    {
+     "thr_24h_mm": 280,
+     "pod": 0.05,
+     "pod_band90": [
+      0.0,
+      0.11
+     ],
+     "alarm_days": 0.3,
+     "alarm_days_band90": [
+      0.17,
+      0.45
+     ],
+     "episodes_gap1": 0.2,
+     "episodes_gap1_band90": [
+      0.11,
+      0.29
+     ]
+    },
+    {
+     "thr_24h_mm": 300,
+     "pod": 0.0,
+     "pod_band90": [
+      0.0,
+      0.0
+     ],
+     "alarm_days": 0.2,
+     "alarm_days_band90": [
+      0.11,
+      0.33
+     ],
+     "episodes_gap1": 0.1,
+     "episodes_gap1_band90": [
+      0.08,
+      0.2
+     ]
+    }
+   ]
+  },
+  "flat": {
+   "empirical_24h_57.4": {
+    "pod": 0.73,
+    "k": 27,
+    "n": 37,
+    "wilson90": [
+     0.6,
+     0.83
+    ],
+    "alarm_days_per_season": {
+     "Bandarban": 39.9,
+     "Chittagong": 45.9,
+     "Cox's Bazar": 56.3,
+     "Khagrachari": 34.8,
+     "Rangamati": 31.7
+    },
+    "episodes_per_season_gap0": {
+     "Bandarban": 14.2,
+     "Chittagong": 14.5,
+     "Cox's Bazar": 15.4,
+     "Khagrachari": 13.5,
+     "Rangamati": 12.3
+    },
+    "episodes_per_season_gap1": {
+     "Bandarban": 12.6,
+     "Chittagong": 12.7,
+     "Cox's Bazar": 12.7,
+     "Khagrachari": 11.9,
+     "Rangamati": 11.0
+    },
+    "episodes_per_season_gap2": {
+     "Bandarban": 11.1,
+     "Chittagong": 11.2,
+     "Cox's Bazar": 10.9,
+     "Khagrachari": 10.7,
+     "Rangamati": 9.9
+    },
+    "mean_days_per_episode_gap0": {
+     "Bandarban": 2.81,
+     "Chittagong": 3.16,
+     "Cox's Bazar": 3.67,
+     "Khagrachari": 2.58,
+     "Rangamati": 2.58
+    },
+    "range_days": [
+     31.7,
+     56.3
+    ],
+    "range_episodes_gap1": [
+     11.0,
+     12.7
+    ],
+    "precision_floor_2001_2017": {
+     "episodes": 1075,
+     "with_inventory_landslide": 18,
+     "share": 0.017
+    },
+    "f1_floor": 0.033
+   },
+   "empirical_72h_130": {
+    "pod": 0.68,
+    "k": 25,
+    "n": 37,
+    "wilson90": [
+     0.54,
+     0.79
+    ],
+    "alarm_days_per_season": {
+     "Bandarban": 46.4,
+     "Chittagong": 55.5,
+     "Cox's Bazar": 66.6,
+     "Khagrachari": 40.4,
+     "Rangamati": 36.9
+    },
+    "episodes_per_season_gap0": {
+     "Bandarban": 9.8,
+     "Chittagong": 10.5,
+     "Cox's Bazar": 10.3,
+     "Khagrachari": 9.2,
+     "Rangamati": 8.4
+    },
+    "episodes_per_season_gap1": {
+     "Bandarban": 9.0,
+     "Chittagong": 9.7,
+     "Cox's Bazar": 9.3,
+     "Khagrachari": 8.6,
+     "Rangamati": 7.9
+    },
+    "episodes_per_season_gap2": {
+     "Bandarban": 8.3,
+     "Chittagong": 8.9,
+     "Cox's Bazar": 8.3,
+     "Khagrachari": 8.3,
+     "Rangamati": 7.5
+    },
+    "mean_days_per_episode_gap0": {
+     "Bandarban": 4.74,
+     "Chittagong": 5.28,
+     "Cox's Bazar": 6.46,
+     "Khagrachari": 4.4,
+     "Rangamati": 4.4
+    },
+    "range_days": [
+     36.9,
+     66.6
+    ],
+    "range_episodes_gap1": [
+     7.9,
+     9.7
+    ],
+    "precision_floor_2001_2017": {
+     "episodes": 789,
+     "with_inventory_landslide": 16,
+     "share": 0.02
+    },
+    "f1_floor": 0.039
+   },
+   "installed_24h_200": {
+    "pod": 0.38,
+    "k": 14,
+    "n": 37,
+    "wilson90": [
+     0.26,
+     0.51
+    ],
+    "alarm_days_per_season": {
+     "Bandarban": 3.6,
+     "Chittagong": 6.0,
+     "Cox's Bazar": 7.5,
+     "Khagrachari": 3.4,
+     "Rangamati": 3.0
+    },
+    "episodes_per_season_gap0": {
+     "Bandarban": 1.8,
+     "Chittagong": 2.8,
+     "Cox's Bazar": 3.3,
+     "Khagrachari": 1.8,
+     "Rangamati": 1.6
+    },
+    "episodes_per_season_gap1": {
+     "Bandarban": 1.8,
+     "Chittagong": 2.8,
+     "Cox's Bazar": 3.2,
+     "Khagrachari": 1.8,
+     "Rangamati": 1.6
+    },
+    "episodes_per_season_gap2": {
+     "Bandarban": 1.8,
+     "Chittagong": 2.7,
+     "Cox's Bazar": 3.2,
+     "Khagrachari": 1.8,
+     "Rangamati": 1.5
+    },
+    "mean_days_per_episode_gap0": {
+     "Bandarban": 1.95,
+     "Chittagong": 2.13,
+     "Cox's Bazar": 2.24,
+     "Khagrachari": 1.9,
+     "Rangamati": 1.88
+    },
+    "range_days": [
+     3.0,
+     7.5
+    ],
+    "range_episodes_gap1": [
+     1.6,
+     3.2
+    ],
+    "precision_floor_2001_2017": {
+     "episodes": 198,
+     "with_inventory_landslide": 7,
+     "share": 0.035
+    },
+    "f1_floor": 0.064
+   },
+   "installed_72h_350": {
+    "pod": 0.49,
+    "k": 18,
+    "n": 37,
+    "wilson90": [
+     0.36,
+     0.62
+    ],
+    "alarm_days_per_season": {
+     "Bandarban": 6.3,
+     "Chittagong": 10.8,
+     "Cox's Bazar": 14.7,
+     "Khagrachari": 5.4,
+     "Rangamati": 4.9
+    },
+    "episodes_per_season_gap0": {
+     "Bandarban": 1.8,
+     "Chittagong": 3.0,
+     "Cox's Bazar": 3.8,
+     "Khagrachari": 1.7,
+     "Rangamati": 1.5
+    },
+    "episodes_per_season_gap1": {
+     "Bandarban": 1.8,
+     "Chittagong": 3.0,
+     "Cox's Bazar": 3.7,
+     "Khagrachari": 1.7,
+     "Rangamati": 1.5
+    },
+    "episodes_per_season_gap2": {
+     "Bandarban": 1.8,
+     "Chittagong": 2.9,
+     "Cox's Bazar": 3.5,
+     "Khagrachari": 1.7,
+     "Rangamati": 1.5
+    },
+    "mean_days_per_episode_gap0": {
+     "Bandarban": 3.44,
+     "Chittagong": 3.64,
+     "Cox's Bazar": 3.89,
+     "Khagrachari": 3.28,
+     "Rangamati": 3.23
+    },
+    "range_days": [
+     4.9,
+     14.7
+    ],
+    "range_episodes_gap1": [
+     1.5,
+     3.7
+    ],
+    "precision_floor_2001_2017": {
+     "episodes": 204,
+     "with_inventory_landslide": 10,
+     "share": 0.049
+    },
+    "f1_floor": 0.089
+   },
+   "community_96_24h_or_185_48h": {
+    "pod": 0.57,
+    "k": 21,
+    "n": 37,
+    "wilson90": [
+     0.43,
+     0.69
+    ],
+    "alarm_days_per_season": {
+     "Bandarban": 18.9,
+     "Chittagong": 25.9,
+     "Cox's Bazar": 33.0,
+     "Khagrachari": 17.1,
+     "Rangamati": 15.4
+    },
+    "episodes_per_season_gap0": {
+     "Bandarban": 6.6,
+     "Chittagong": 8.1,
+     "Cox's Bazar": 9.4,
+     "Khagrachari": 6.2,
+     "Rangamati": 5.8
+    },
+    "episodes_per_season_gap1": {
+     "Bandarban": 6.3,
+     "Chittagong": 7.7,
+     "Cox's Bazar": 8.6,
+     "Khagrachari": 6.0,
+     "Rangamati": 5.6
+    },
+    "episodes_per_season_gap2": {
+     "Bandarban": 6.0,
+     "Chittagong": 7.4,
+     "Cox's Bazar": 7.7,
+     "Khagrachari": 5.7,
+     "Rangamati": 5.2
+    },
+    "mean_days_per_episode_gap0": {
+     "Bandarban": 2.86,
+     "Chittagong": 3.21,
+     "Cox's Bazar": 3.51,
+     "Khagrachari": 2.75,
+     "Rangamati": 2.67
+    },
+    "range_days": [
+     15.4,
+     33.0
+    ],
+    "range_episodes_gap1": [
+     5.6,
+     8.6
+    ],
+    "precision_floor_2001_2017": {
+     "episodes": 594,
+     "with_inventory_landslide": 12,
+     "share": 0.02
+    },
+    "f1_floor": 0.039
+   },
+   "sweep_24h": [
+    {
+     "thr_24h_mm": 40,
+     "pod": 0.86,
+     "pod_band90": [
+      0.78,
+      0.95
+     ],
+     "alarm_days": 67.3,
+     "alarm_days_band90": [
+      65.23,
+      69.37
+     ],
+     "episodes_gap1": 14.8,
+     "episodes_gap1_band90": [
+      14.38,
+      15.25
+     ]
+    },
+    {
+     "thr_24h_mm": 50,
+     "pod": 0.81,
+     "pod_band90": [
+      0.7,
+      0.92
+     ],
+     "alarm_days": 50.6,
+     "alarm_days_band90": [
+      48.85,
+      52.41
+     ],
+     "episodes_gap1": 13.5,
+     "episodes_gap1_band90": [
+      13.13,
+      13.94
+     ]
+    },
+    {
+     "thr_24h_mm": 60,
+     "pod": 0.73,
+     "pod_band90": [
+      0.59,
+      0.84
+     ],
+     "alarm_days": 39.0,
+     "alarm_days_band90": [
+      37.52,
+      40.55
+     ],
+     "episodes_gap1": 11.6,
+     "episodes_gap1_band90": [
+      11.19,
+      12.0
+     ]
+    },
+    {
+     "thr_24h_mm": 70,
+     "pod": 0.68,
+     "pod_band90": [
+      0.54,
+      0.78
+     ],
+     "alarm_days": 31.2,
+     "alarm_days_band90": [
+      29.85,
+      32.56
+     ],
+     "episodes_gap1": 9.9,
+     "episodes_gap1_band90": [
+      9.51,
+      10.24
+     ]
+    },
+    {
+     "thr_24h_mm": 80,
+     "pod": 0.62,
+     "pod_band90": [
+      0.49,
+      0.76
+     ],
+     "alarm_days": 25.7,
+     "alarm_days_band90": [
+      24.31,
+      26.97
+     ],
+     "episodes_gap1": 8.6,
+     "episodes_gap1_band90": [
+      8.28,
+      8.97
+     ]
+    },
+    {
+     "thr_24h_mm": 90,
+     "pod": 0.62,
+     "pod_band90": [
+      0.49,
+      0.76
+     ],
+     "alarm_days": 21.6,
+     "alarm_days_band90": [
+      20.41,
+      22.83
+     ],
+     "episodes_gap1": 7.5,
+     "episodes_gap1_band90": [
+      7.16,
+      7.83
+     ]
+    },
+    {
+     "thr_24h_mm": 100,
+     "pod": 0.57,
+     "pod_band90": [
+      0.43,
+      0.7
+     ],
+     "alarm_days": 18.1,
+     "alarm_days_band90": [
+      16.93,
+      19.19
+     ],
+     "episodes_gap1": 6.5,
+     "episodes_gap1_band90": [
+      6.16,
+      6.87
+     ]
+    },
+    {
+     "thr_24h_mm": 120,
+     "pod": 0.54,
+     "pod_band90": [
+      0.41,
+      0.68
+     ],
+     "alarm_days": 13.5,
+     "alarm_days_band90": [
+      12.5,
+      14.49
+     ],
+     "episodes_gap1": 5.2,
+     "episodes_gap1_band90": [
+      4.89,
+      5.56
+     ]
+    },
+    {
+     "thr_24h_mm": 140,
+     "pod": 0.51,
+     "pod_band90": [
+      0.38,
+      0.65
+     ],
+     "alarm_days": 10.3,
+     "alarm_days_band90": [
+      9.49,
+      11.26
+     ],
+     "episodes_gap1": 4.3,
+     "episodes_gap1_band90": [
+      4.03,
+      4.65
+     ]
+    },
+    {
+     "thr_24h_mm": 160,
+     "pod": 0.49,
+     "pod_band90": [
+      0.35,
+      0.62
+     ],
+     "alarm_days": 8.0,
+     "alarm_days_band90": [
+      7.15,
+      8.74
+     ],
+     "episodes_gap1": 3.5,
+     "episodes_gap1_band90": [
+      3.2,
+      3.82
+     ]
+    },
+    {
+     "thr_24h_mm": 180,
+     "pod": 0.41,
+     "pod_band90": [
+      0.27,
+      0.54
+     ],
+     "alarm_days": 6.2,
+     "alarm_days_band90": [
+      5.47,
+      6.92
+     ],
+     "episodes_gap1": 2.9,
+     "episodes_gap1_band90": [
+      2.57,
+      3.19
+     ]
+    },
+    {
+     "thr_24h_mm": 200,
+     "pod": 0.38,
+     "pod_band90": [
+      0.24,
+      0.51
+     ],
+     "alarm_days": 4.7,
+     "alarm_days_band90": [
+      4.06,
+      5.35
+     ],
+     "episodes_gap1": 2.2,
+     "episodes_gap1_band90": [
+      1.96,
+      2.5
+     ]
+    },
+    {
+     "thr_24h_mm": 220,
+     "pod": 0.32,
+     "pod_band90": [
+      0.22,
+      0.46
+     ],
+     "alarm_days": 3.6,
+     "alarm_days_band90": [
+      3.07,
+      4.18
+     ],
+     "episodes_gap1": 1.8,
+     "episodes_gap1_band90": [
+      1.52,
+      2.03
+     ]
+    },
+    {
+     "thr_24h_mm": 240,
+     "pod": 0.3,
+     "pod_band90": [
+      0.19,
+      0.41
+     ],
+     "alarm_days": 2.8,
+     "alarm_days_band90": [
+      2.33,
+      3.29
+     ],
+     "episodes_gap1": 1.4,
+     "episodes_gap1_band90": [
+      1.22,
+      1.66
+     ]
+    },
+    {
+     "thr_24h_mm": 260,
+     "pod": 0.3,
+     "pod_band90": [
+      0.19,
+      0.41
+     ],
+     "alarm_days": 2.1,
+     "alarm_days_band90": [
+      1.74,
+      2.58
+     ],
+     "episodes_gap1": 1.2,
+     "episodes_gap1_band90": [
+      0.97,
+      1.4
+     ]
+    },
+    {
+     "thr_24h_mm": 280,
+     "pod": 0.27,
+     "pod_band90": [
+      0.16,
+      0.41
+     ],
+     "alarm_days": 1.7,
+     "alarm_days_band90": [
+      1.31,
+      2.09
+     ],
+     "episodes_gap1": 1.0,
+     "episodes_gap1_band90": [
+      0.77,
+      1.18
+     ]
+    },
+    {
+     "thr_24h_mm": 300,
+     "pod": 0.22,
+     "pod_band90": [
+      0.11,
+      0.32
+     ],
+     "alarm_days": 1.3,
+     "alarm_days_band90": [
+      0.97,
+      1.66
+     ],
+     "episodes_gap1": 0.7,
+     "episodes_gap1_band90": [
+      0.56,
+      0.91
+     ]
+    }
+   ]
+  }
+ },
+ "ghcn_gauges": {
+  "Chattogram airport": {
+   "seasons": 12,
+   "years": [
+    2008,
+    2024
+   ],
+   "57.4": {
+    "days_per_season": 14.2,
+    "episodes_gap0": 9.1,
+    "episodes_gap1": 8.1
+   },
+   "96": {
+    "days_per_season": 6.2,
+    "episodes_gap0": 4.7,
+    "episodes_gap1": 4.3
+   },
+   "200": {
+    "days_per_season": 1.2,
+    "episodes_gap0": 0.9,
+    "episodes_gap1": 0.9
+   }
+  },
+  "Cox's Bazar": {
+   "seasons": 5,
+   "years": [
+    2015,
+    2024
+   ],
+   "57.4": {
+    "days_per_season": 19.4,
+    "episodes_gap0": 10.4,
+    "episodes_gap1": 9.4
+   },
+   "96": {
+    "days_per_season": 9.0,
+    "episodes_gap0": 5.6,
+    "episodes_gap1": 5.0
+   },
+   "200": {
+    "days_per_season": 2.4,
+    "episodes_gap0": 1.8,
+    "episodes_gap1": 1.8
+   }
+  }
+ }
+}

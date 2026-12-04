@@ -1,0 +1,205 @@
+{
+ "cc_per_degree": 0.07,
+ "equivalent_threshold_mm": {
+  "empirical_24h_57.4": {
+   "+0C": 57.4,
+   "+1C": 53.6,
+   "+2C": 50.4,
+   "+3C": 47.4
+  },
+  "installed_24h_200": {
+   "+0C": 200.0,
+   "+1C": 186.9,
+   "+2C": 175.4,
+   "+3C": 165.3
+  }
+ },
+ "modes": {
+  "raw": {
+   "+0C": {
+    "empirical_24h_57.4": {
+     "alarm_days": 7.94,
+     "episodes": 3.52,
+     "pod": 0.49
+    },
+    "installed_24h_200": {
+     "alarm_days": 0.11,
+     "episodes": 0.07,
+     "pod": 0.0
+    }
+   },
+   "+1C": {
+    "empirical_24h_57.4": {
+     "alarm_days": 9.06,
+     "episodes": 3.87,
+     "pod": 0.49,
+     "days_change_pct": 14.0,
+     "episodes_change_pct": 10.0
+    },
+    "installed_24h_200": {
+     "alarm_days": 0.15,
+     "episodes": 0.09,
+     "pod": 0.0,
+     "days_change_pct": 36.0,
+     "episodes_change_pct": 29.0
+    }
+   },
+   "+2C": {
+    "empirical_24h_57.4": {
+     "alarm_days": 10.26,
+     "episodes": 4.31,
+     "pod": 0.51,
+     "days_change_pct": 29.0,
+     "episodes_change_pct": 22.0
+    },
+    "installed_24h_200": {
+     "alarm_days": 0.17,
+     "episodes": 0.1,
+     "pod": 0.0,
+     "days_change_pct": 55.0,
+     "episodes_change_pct": 43.0
+    }
+   },
+   "+3C": {
+    "empirical_24h_57.4": {
+     "alarm_days": 11.39,
+     "episodes": 4.61,
+     "pod": 0.54,
+     "days_change_pct": 43.0,
+     "episodes_change_pct": 31.0
+    },
+    "installed_24h_200": {
+     "alarm_days": 0.23,
+     "episodes": 0.14,
+     "pod": 0.0,
+     "days_change_pct": 109.0,
+     "episodes_change_pct": 100.0
+    }
+   }
+  },
+  "qm": {
+   "+0C": {
+    "empirical_24h_57.4": {
+     "alarm_days": 17.16,
+     "episodes": 6.17,
+     "pod": 0.57
+    },
+    "installed_24h_200": {
+     "alarm_days": 1.57,
+     "episodes": 0.88,
+     "pod": 0.22
+    }
+   },
+   "+1C": {
+    "empirical_24h_57.4": {
+     "alarm_days": 19.08,
+     "episodes": 6.73,
+     "pod": 0.57,
+     "days_change_pct": 11.0,
+     "episodes_change_pct": 9.0
+    },
+    "installed_24h_200": {
+     "alarm_days": 1.94,
+     "episodes": 1.07,
+     "pod": 0.3,
+     "days_change_pct": 24.0,
+     "episodes_change_pct": 22.0
+    }
+   },
+   "+2C": {
+    "empirical_24h_57.4": {
+     "alarm_days": 20.94,
+     "episodes": 7.16,
+     "pod": 0.62,
+     "days_change_pct": 22.0,
+     "episodes_change_pct": 16.0
+    },
+    "installed_24h_200": {
+     "alarm_days": 2.31,
+     "episodes": 1.21,
+     "pod": 0.3,
+     "days_change_pct": 47.0,
+     "episodes_change_pct": 38.0
+    }
+   },
+   "+3C": {
+    "empirical_24h_57.4": {
+     "alarm_days": 22.46,
+     "episodes": 7.6,
+     "pod": 0.62,
+     "days_change_pct": 31.0,
+     "episodes_change_pct": 23.0
+    },
+    "installed_24h_200": {
+     "alarm_days": 2.65,
+     "episodes": 1.34,
+     "pod": 0.3,
+     "days_change_pct": 69.0,
+     "episodes_change_pct": 52.0
+    }
+   }
+  },
+  "flat": {
+   "+0C": {
+    "empirical_24h_57.4": {
+     "alarm_days": 41.72,
+     "episodes": 12.17,
+     "pod": 0.73
+    },
+    "installed_24h_200": {
+     "alarm_days": 4.69,
+     "episodes": 2.23,
+     "pod": 0.38
+    }
+   },
+   "+1C": {
+    "empirical_24h_57.4": {
+     "alarm_days": 45.9,
+     "episodes": 12.84,
+     "pod": 0.76,
+     "days_change_pct": 10.0,
+     "episodes_change_pct": 6.0
+    },
+    "installed_24h_200": {
+     "alarm_days": 5.54,
+     "episodes": 2.62,
+     "pod": 0.38,
+     "days_change_pct": 18.0,
+     "episodes_change_pct": 17.0
+    }
+   },
+   "+2C": {
+    "empirical_24h_57.4": {
+     "alarm_days": 50.11,
+     "episodes": 13.46,
+     "pod": 0.78,
+     "days_change_pct": 20.0,
+     "episodes_change_pct": 11.0
+    },
+    "installed_24h_200": {
+     "alarm_days": 6.51,
+     "episodes": 2.97,
+     "pod": 0.41,
+     "days_change_pct": 39.0,
+     "episodes_change_pct": 33.0
+    }
+   },
+   "+3C": {
+    "empirical_24h_57.4": {
+     "alarm_days": 54.23,
+     "episodes": 13.94,
+     "pod": 0.81,
+     "days_change_pct": 30.0,
+     "episodes_change_pct": 15.0
+    },
+    "installed_24h_200": {
+     "alarm_days": 7.39,
+     "episodes": 3.31,
+     "pod": 0.49,
+     "days_change_pct": 58.0,
+     "episodes_change_pct": 48.0
+    }
+   }
+  }
+ }
+}

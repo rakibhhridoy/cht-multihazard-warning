@@ -1,0 +1,118 @@
+% fig_methods.tex - methodology flowchart, top to bottom: data -> preparation -> analysis -> findings
+% -> synthesis. TikZ, built as a standalone PDF:
+%   pdflatex -jobname=fig_methods_detail fig_methods.tex
+% Every number is taken from the manuscript text and the claims register.
+% The earlier left-to-right layout is kept in fig_methods_horizontal.tex.
+\documentclass[border=3pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{textcomp}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usetikzlibrary{positioning,calc,arrows.meta,shadows}
+
+% palette of the data figures (validated, light surface) and their tints
+\definecolor{rain}{HTML}{1F3F73}   \definecolor{rainT}{HTML}{DCE9F9}
+\definecolor{slide}{HTML}{8A3A16}  \definecolor{slideT}{HTML}{FBE1D6}
+\definecolor{flood}{HTML}{1BAF7A}  \definecolor{floodT}{HTML}{D6F1E6}
+\definecolor{warn}{HTML}{EDA100}   \definecolor{warnT}{HTML}{FCEFCC}
+\definecolor{ink}{HTML}{0B0B0B}    \definecolor{ink2}{HTML}{52514E}
+\definecolor{muted}{HTML}{8A8984}  \definecolor{band}{HTML}{E9EAEC}
+\definecolor{edge}{HTML}{6E7781}
+\definecolor{synT}{HTML}{E4E8EE}   % light slate, the neutral of the data row
+
+\newcommand{\dt}[1]{\\[1.5pt]{\scriptsize\color{black}#1}}            % detail line
+\newcommand{\res}[2]{\\[2.5pt]{\scriptsize\itshape\color{black}#2}}       % result line, strand colour
+
+\begin{document}
+\begin{tikzpicture}[
+    font=\footnotesize, >={Stealth[length=6.5pt,width=5.5pt]},
+    box/.style={rounded corners=2pt, align=center, text width=36mm, inner xsep=5pt, inner ysep=5pt,
+                anchor=north, text=ink, line width=1pt, draw=black, fill=white,
+                execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+    data/.style={box, minimum height=27mm},
+    prep/.style={box, minimum height=21mm},
+    ana/.style={box, minimum height=19mm},
+    find/.style={box, minimum height=19mm},
+    stage/.style={rotate=90, font=\small\bfseries, text=black},
+    flow/.style={->, draw=black, line width=1.4pt},
+    bridge/.style={preaction={draw=white, line width=5pt, -}},
+  ]
+  % ---- grid ---------------------------------------------------------------------------------
+  \def\cA{0}\def\cB{4.3}\def\cC{8.6}\def\cD{12.9}          % column centres
+  \def\yD{0}\def\yP{-3.45}\def\yA{-7.35}\def\yF{-10.05}\def\yS{-13.05}   % row tops
+  \def\yo{-6.45}\def\yb{-6.85}                                % orange and blue connector levels
+  \def\xs{-2.55}                                            % stage labels
+
+  % ---- study design strip ------------------------------------------------------------------------
+  \node[draw=black, line width=1pt, rounded corners=2pt, fill=white, text width=158mm, align=center, inner sep=5pt,
+        execute at begin node={\hyphenpenalty=10000},
+        anchor=south] (design) at ({(\cA+\cD)/2},0.45)
+     {\textbf{Study design}\\[2pt] June 2017 is the deep case (forcing, thresholds, inventory, models),
+      and August 2023 and July 2026 are comparators (official timelines, rainfall replay)};
+
+  % ---- stage labels -------------------------------------------------------------------------------
+  \node[stage] at (\xs,{\yD-1.35}) {Data};
+  \node[stage] at (\xs,{\yP-1.05}) {Preparation};
+  \node[stage] at (\xs,{\yA-0.95}) {Analysis};
+  \node[stage] at (\xs,{\yF-0.95}) {Findings};
+  \node[stage] at (\xs,{\yS-0.85}) {Synthesis};
+
+  % ---- data ---------------------------------------------------------------------------------------
+  \node[data] (dRain) at (\cA,\yD) {\textbf{Rainfall}\dt{ERA5-Land, hourly, 0.1\textdegree, 1950--2026}\dt{IMERG V07, Final 2017, Late 2026}\dt{gauges: BMD, FFWC, GHCN-Daily}};
+  \node[data] (dInv)  at (\cB,\yD) {\textbf{Landslide inventory}\dt{Rabby and Li, 730 records, 2001--2017}};
+  \node[data] (dTer)  at (\cC,\yD) {\textbf{Terrain, soils, rivers}\dt{Copernicus DEM, ICESat-2, laboratory strengths, camp outlines, GloFAS}};
+  \node[data] (dRec)  at (\cD,\yD) {\textbf{Official and humanitarian records}\dt{FFWC report, bulletins, situation reports, press}};
+
+  % ---- preparation --------------------------------------------------------------------------------
+  \node[prep] (pCor) at (\cA,\yP) {\textbf{Rainfall correction}\dt{primary: event-gauge anchoring; sensitivity: quantile mapping, gauge-day scaling, reshaped hours}\res{rain}{products caught 34--63\,\% of the gauge peak}};
+  \node[prep] (pAud) at (\cB,\yP) {\textbf{Inventory date audit}\dt{15 dates, 463 records checked against hourly rainfall}\res{slide}{257 failures on 13 June 2017; 243 without reassigned dates}};
+
+  % ---- analysis -----------------------------------------------------------------------------------
+  \node[ana]   (aThr) at (\cA,\yA) {\textbf{Threshold timing and skill}\dt{installed, empirical and community thresholds; 37 dated district-days; alarm episodes, bootstrap intervals}};
+  \node[ana]   (aCli) at (\cB,\yA) {\textbf{Climatology and warming}\dt{ERA5-Land 1950--2025, IMERG 2001--2025, CHIRPS 1981--2025; Mann--Kendall with power; +7\,\% per \textdegree C}};
+  \node[ana] (aMod) at (\cC,\yA) {\textbf{Physical and causal models}\dt{TRIGRS, 400 parameter sets $\times$ 2 products $\times$ 4 rainfall corrections, 2017 and 2026}};
+  \node[ana]   (aEvt) at (\cD,\yA) {\textbf{Event reconstruction}\dt{hazard, warning, action and deaths; claims register of every number}};
+
+  % ---- findings -----------------------------------------------------------------------------------
+  \node[find]  (fThr) at (\cA,\yF) {\textbf{Warning lead and cost}\dt{empirical crossed $\geq$10\,h before the first failures under every rainfall reading; installed timing not determinable; 5--13 alarm episodes a season}};
+  \node[find]  (fCli) at (\cB,\yF) {\textbf{Rain trend and warming}\dt{multi-day maxima +5 to +10\,\% per decade, tests of low power; installed threshold fires about 50--70\,\% more often at 3\,\textdegree C}};
+  \node[find] (fMod) at (\cC,\yF) {\textbf{Slope response}\dt{slopes primed about a day before failing; no indication that 2026 was a milder loading}};
+  \node[find]  (fEvt) at (\cD,\yF) {\textbf{Warning layer and deaths}\dt{no warning in 2017, tiered bulletins in 2026; Rangamati 121 to 1--3 deaths; 13 of $\geq$21 in camps}};
+
+  % ---- synthesis ----------------------------------------------------------------------------------
+  \node[box, text=ink, text width=120mm, minimum height=17mm] (syn) at ({(\cA+\cD)/2},\yS)
+     {\small\textbf{A warning layer built in a decade}\\[2pt]\small Hypothesis for testing: the remaining risk lies between the warning and the people it reaches};
+
+  % ---- data -> preparation / analysis -------------------------------------------------------------
+  \draw[flow] (dRain.south) -- (pCor.north);
+  \draw[flow] (dInv.south)  -- (pAud.north);
+  \draw[flow, bridge] (dTer.south) -- (aMod.north);
+  \draw[flow] (dRec.south)  -- (aEvt.north);
+
+  % ---- connectors: dated failures (orange, upper) and corrected rainfall (blue, lower) ------------
+  \draw[slide, line width=1.4pt] (pAud.south) -- (\cB,\yo);
+  \draw[slide, line width=1.4pt] (\cA+0.4,\yo) -- (\cC+0.4,\yo);
+  \draw[->, slide, line width=1.4pt] (\cC+0.4,\yo) -- (\cC+0.4,\yA);
+  \node[font=\scriptsize\itshape, text=black, anchor=south] at ({(\cB+\cC)/2},\yo) {dated failures};
+
+  \draw[rain, line width=1.4pt] ([xshift=-4mm]pCor.south) -- (\cA-0.4,\yb) -- (\cC-0.4,\yb);
+  \foreach \x in {\cA,\cB,\cC}
+     \draw[->, rain, line width=1.4pt] (\x-0.4,\yb) -- (\x-0.4,\yA);
+  \node[font=\scriptsize\itshape, text=black, anchor=north] at ({(\cB+\cC)/2-0.2},\yb) {corrected rainfall};
+  % the orange drop into the threshold box crosses the blue line, so it is drawn last with a gap
+  \draw[->, slide, line width=1.4pt, bridge] (\cA+0.4,\yo) -- (\cA+0.4,\yA);
+
+  % ---- analysis -> findings -----------------------------------------------------------------------
+  \foreach \a/\f in {aThr/fThr, aCli/fCli, aMod/fMod, aEvt/fEvt}
+     \draw[flow] (\a.south) -- (\f.north);
+
+  % ---- findings -> synthesis (merge) ------------------------------------------------------------
+  \def\ym{-12.55}
+  \foreach \f in {fThr, fCli, fMod, fEvt}
+     \draw[black, line width=1.4pt] (\f.south) -- (\f.south |- 0,\ym);
+  \draw[black, line width=1.4pt] (\cA,\ym) -- (\cD,\ym);
+  \draw[flow] ({(\cA+\cD)/2},\ym) -- (syn.north);
+\end{tikzpicture}
+\end{document}
