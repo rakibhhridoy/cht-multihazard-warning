@@ -205,7 +205,7 @@ wi, wo = a3["with"], a3["without"]
 w(r"""\section{Supplementary Note 13. Results without the 17 reassigned inventory records}
 Fourteen records dated ``13/06/207'' and three dated ``15/06/217'' were read as 2017 (Methods). Without
 them the 13 June 2017 cluster holds """ + f"{wo['top_n']} failures (Rangamati {wo['by_district_13jun']['Rangamati']}) instead of {wi['top_n']}, "
-  f"{wo['ratio_top_to_second']:.2f} rather than {wi['ratio_top_to_second']:.2f} times the next date ({wi['second_date']}, {wi['second_n']} records), "
+  f"{wo['ratio_top_to_second']:.2f} rather than {wi['ratio_top_to_second']:.2f} times the next date ({pd.Timestamp(wi['second_date']).day} {pd.Timestamp(wi['second_date']):%B %Y}, {wi['second_n']} records), "
   f"and it still exceeds the next {wi['next_k_dates_combined_below_top']} dates combined. The Rangamati failure centroid moves "
   f"{a3['rangamati_centroid']['shift_km']}~km and every threshold crossing at it is unchanged to the hour. The skill evaluation uses "
   f"{a3['skill_events']['without']} inventory district-days either way, and the slope-model timing fit and 2026 comparison are unchanged "
@@ -215,8 +215,8 @@ them the 13 June 2017 cluster holds """ + f"{wo['top_n']} failures (Rangamati {w
 w(r"""\begin{table}[t]
 \centering
 \caption{The ten Meteorological Department 24-hour totals of July 2026 used to test the corrections
-(Fig.~2a of the main text), with ERA5-Land at the nearest cell, the flat factor and the quantile
-mapping. Station positions are town coordinates for Rangamati, Bandarban and Kutubdia.}
+(Fig.~2a of the main text), with ERA5-Land at the nearest cell, the 2017 flat factor of 2.95 and the
+quantile mapping. Station positions are town coordinates for Rangamati, Bandarban and Kutubdia.}
 \label{tab:s-gauges}
 \scriptsize
 \begin{tabular}{llcccc}
@@ -234,7 +234,7 @@ w(r"""\bottomrule
 inv = sk.load_inventory(); dated = inv.dropna(subset=["D"])
 evx = dated[dated.D.dt.month.between(5, 10)].groupby(["District", "D"]).size().reset_index(name="n")
 evx["year"] = evx.D.dt.year
-tab = pd.crosstab(evx.District, evx.year)
+tab = pd.crosstab(evx.District, evx.year).rename(index={"Chittagong": "Chattogram"})
 sit = pd.DataFrame(sk.SITREP, columns=["District", "D"])
 w(r"""\begin{table}[t]
 \centering
@@ -252,7 +252,7 @@ for d, r in tab.iterrows():
 w(r"\midrule" + "\n" + r"Total & " + " & ".join(str(int(x)) for x in tab.sum().values) + f" & {int(tab.values.sum())} \\\\")
 w(r"""\bottomrule
 \multicolumn{""" + str(len(tab.columns) + 2) + r"""}{l}{Situation reports: """ +
-  "; ".join(f"{d} {pd.Timestamp(t):%d %b %Y}" for d, t in sk.SITREP) + r""".}
+  "; ".join(f"{d.replace('Chittagong', 'Chattogram')} {pd.Timestamp(t).day} {pd.Timestamp(t):%b %Y}" for d, t in sk.SITREP) + r""".}
 \end{tabular}
 \end{table}
 """)

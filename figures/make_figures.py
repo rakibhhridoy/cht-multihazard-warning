@@ -562,7 +562,7 @@ def fig4():
     m.text(RANGAMATI[1] + 0.06, RANGAMATI[0] + 0.02, "Rangamati\n126 incidents,\n1–3 deaths,\ncause not stated",
            ha="left", va="center", fontsize=6.0, color=INK, zorder=6, path_effects=HALO)
     scalebar(m, 92.32, 20.93)
-    heading(m, "Identifiable landslide deaths, July 2026: 13 of 21 in the camps")
+    heading(m, "Identifiable landslide deaths, July 2026: 13 of ≥21 in the camps")
     letter(m, "b", x=-0.02, y=1.0)
     save(fig, "fig4_rangamati")
 
@@ -898,7 +898,7 @@ def fig7():
         a2s = json.loads((REAN / "a2_leadtime_sensitivity.json").read_text())["summary"]
         rng_ = [min(a2s[pl]["emp24_lead_h_range_gauge_variants" if v == 57.4 else "inst24_lead_h_range_gauge_variants"][0] for pl in a2s),
                 max(a2s[pl]["emp24_lead_h_range_gauge_variants" if v == 57.4 else "inst24_lead_h_range_gauge_variants"][1] for pl in a2s)]
-        lab_ = f"≥{math.floor(rng_[0])} h" if v == 57.4 else f"{rng_[0]:+.1f} to {rng_[1]:+.1f} h"
+        lab_ = f"≥{math.floor(rng_[0])} h" if v == 57.4 else f"{rng_[0]:+.1f} to {rng_[1]:+.1f} h".replace("-", "\u2212")
         a.text(h0 - pd.Timedelta(hours=1), yy + 22, lab_, fontsize=6.3,
                fontweight="bold", ha="right", va="center", color=INK)
     a.set_xlim(t0, t1); a.set_ylim(0, 380); a.set_yticks([0, 200])
